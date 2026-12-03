@@ -16,7 +16,9 @@ The record holds what was claimed, how it was checked, who or what checked it, w
 
 A formal proof leaves one gap, and the record should say whether it was closed. The proof assistant checks that a formal statement follows. In the words of Heidari and Mohseni, "formal verification shows that a formalized statement follows, given the formalization and a trusted checker" [Heidari-Mohseni]. It does not check that the formal statement says what the prose around it claims. This write-up ran into that. In the first review of its plan the Lean build passed, and the reviewer still found a sentence that claimed more than the theorem it cited (`reviews/00-plan-round1.md`). The same happened in section 1 and again in section 2 (`reviews/01-signal-round1.md`, `reviews/02-instruments-round1.md`). Comparing the statement with the claim is a separate check.
 
-This receipt says the result holds as stated. It says nothing about a person. In formal fields a result can now arrive with this receipt and with nobody who understands it. One AI company's release of new mathematical results came with Lean proofs for many of them [OpenAI-math], and as Heidari and Mohseni put it, "Formal verification can establish that such a proof is correct without any human grasping it" [Heidari-Mohseni].
+A rerun leaves a gap of the same kind. It shows that the code, run on the data, gives the reported numbers. It does not show that the code does what the paper says it does, or that the data are what the paper says they are.
+
+So this receipt says that the claim passed the check named in the record, with the gaps that check leaves. It says nothing about a person. In formal fields a result can now arrive with this receipt and with nobody who understands it. One AI company's release of new mathematical results came with Lean proofs for many of them [OpenAI-math], and as Heidari and Mohseni put it, "Formal verification can establish that such a proof is correct without any human grasping it" [Heidari-Mohseni].
 
 ## The examined person
 
@@ -46,7 +48,7 @@ When the date comes the bet is charged the squared error. A bet placed at probab
 
 The rule is chosen for one property, proved in `lean/ResearchEvaluation/Direction.lean`. Suppose the researcher really believes the probability is p and writes down q instead. The expected charge goes up by exactly (q − p)² (`brier_gap`). So the best number to write is the one you believe (`honest_is_best`), and no other number does as well (`honest_is_uniquely_best`). Statisticians call a rule with this property strictly proper [Gneiting-Raftery]. Overclaiming in an abstract is free today. Under this rule it has a price.
 
-A raw score would reward betting on sure things. So credit is given against a *baseline*: a forecast for the same bet made at the same time by someone else, such as the average forecast of other researchers in the field or the forecast of an AI model. The credit is the baseline's charge minus the researcher's. Write p for the true chance of the outcome, q for the researcher's number and c for the baseline. Three facts about the credit a researcher can expect follow.
+A raw score would reward betting on sure things. So credit is given against a *baseline*: a forecast for the same bet made at the same time by someone else who has not seen the researcher's number, such as the average forecast of other researchers in the field or the forecast of an AI model. The credit is the baseline's charge minus the researcher's. Write p for the true chance of the outcome, q for the researcher's number and c for the baseline. Three facts about the credit a researcher can expect follow.
 
 - It is positive exactly when the researcher's number is closer to the true probability than the baseline is (`credit_pos_iff`).
 - Copying the baseline earns zero (`credit_copy_zero`). If the baseline is the best available AI forecast, a person cannot earn credit by asking that AI. The receipt measures what the person adds to the machine.
@@ -56,7 +58,7 @@ The credit is a plain difference on purpose. A common way to score forecasts aga
 
 That last fact is what makes this a measure of vision. Carlini writes that "the magnitude of your contribution is judged, in a very real sense, by counting the months between when you publish, and when the next person would have" [Carlini]. A bet scored against the field's forecast pays for something close to that: seeing what the others did not yet see.
 
-There is evidence that researchers' forecasts carry information. Four projects asked researchers to forecast which published findings in the social and behavioural sciences would replicate, before the replications were known. Pooled over 103 findings, prediction markets among the researchers called the outcome correctly 73% of the time and a simple survey 66% [Gordon]. The forecasters were also overconfident: the average market price was 0.627 and 49% of the findings replicated. A scoring rule charges for exactly that.
+There is evidence that researchers' forecasts carry information. Four projects asked researchers to forecast which published findings in the social and behavioural sciences would replicate, before the replications were known. Each project ran a survey and then a prediction market among the researchers. In the market they traded contracts that "paid one token if a finding was replicated, and zero tokens if it was not replicated", so a contract's price reads, with some caveats, "as a collective forecast of the probability of a study replicating" [Gordon]. A final price of 0.50 or more was counted as a forecast that the finding would replicate. Pooled over 103 findings, the markets called the outcome correctly 73% of the time and the surveys 66% [Gordon]. The forecasters were also overconfident: the average market price was 0.627, and 49% of the findings replicated. A scoring rule charges for exactly that.
 
 Two existing practices are bets with parts missing. The vision statement that TMLR will collect from each author [TMLR-2026] has no date, no probability and no score. Adding them turns two sentences an AI can write into a record that can be scored. A referee report is the other. A reviewer who writes "the main claim will hold up under replication, probability 0.6" has made a bet, and a reviewer's record of scored bets would give credit for work that is now largely unpaid and unseen. Section 3 argued that this attention is the scarce input.
 
@@ -72,7 +74,8 @@ A result's record could be as short as this.
 
 ```
 Result      Every added imitator lowers the worth of a credential (more_imitators_lower_value)
-Checked     Lean 4 proof, builds with no added axioms
+Checked     Lean 4 proof, builds with no added axioms. Statement compared
+            with the prose by an AI reviewer (reviews/01-signal-round2.md)
 Understood  no person examined yet
 Bets        none placed
 ```
@@ -81,11 +84,13 @@ This is the true record of one result in this write-up. It was produced by one A
 
 ## What this does not show
 
-As far as we know, nobody has run the three receipts together, and the third has never been tried in this form. The second has one prototype study. The evidence for it is about forecasting whether findings in social science would replicate, which is far from forecasting what a line of research leads to.
+As far as we know, nobody has run the three receipts together. The second has one prototype study. The third has never been tried in this form. The evidence that researchers' forecasts carry information is about whether findings in the social and behavioural sciences would replicate, which is far from forecasting what a line of research leads to.
 
 A bet needs an outcome that someone can judge, and a judge. Much of what makes research valuable is hard to pin down that way. The system can only score what can be settled, so bets have to be chosen with that in mind, and some good work will have none.
 
 The honesty result is about a bettor who is rewarded in proportion to the credit. A prize for the best record in a field is a different reward, and we have not modeled what it does to the numbers people write.
+
+The honesty result and the three facts about credit also take the chance of the outcome as fixed and out of the bettor's hands, and they take the baseline as set without sight of the researcher's number. Two of the example bets above can fail the first condition. A researcher can work to get their own method into production, and can settle their own conjecture, even in private before placing the bet. Where the bettor can move the outcome, the score pays for moving it as well as for foreseeing it.
 
 One bet says little. A forecast of 0.7 should fail three times in ten. A record of bets takes years to mean anything, so for people early in a career the first two receipts have to carry the weight.
 
