@@ -122,7 +122,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: the frame",
-    "summary": "Before any review of the second pass, the plan predicted that every proof would pass and the reviewer would still find prose claiming more than the checked result behind it; that held, though most of what the reviewer called wrong was of other kinds. The frame puts the five claims first, each with what would show it false, and says that no person's signature is on record for any result.",
+    "summary": "Before any review of the second pass, the plan predicted that every proof would pass and the reviewer would still find prose claiming more than the checked result behind it; that held over the 8 rounds it covered, though most of what the reviewer called wrong in those rounds was of other kinds. The frame puts the five claims first, each with what would show it false, and says that no person's signature is on record for any result.",
     "chunk": "chunks/v2-04-frame.md",
     "review": "reviews/v2-04-frame-round2.md",
     "rounds": 2
