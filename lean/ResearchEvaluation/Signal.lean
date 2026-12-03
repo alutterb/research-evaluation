@@ -110,6 +110,16 @@ theorem credibility_eq_cost_over_prize {V c h : ℝ} (hh : 0 < h) (hc : 0 < c) (
   rw [eq_div_iff hV.ne']
   exact hval
 
+/-- **Asking for more papers.** Say one paper costs an imitator `cf` and costs a person with the
+skill `cs`. If the number `n` of papers asked for is high enough that faking them costs at least
+the prize, then a person with the skill spends at least the fraction `cs / cf` of the prize on
+them. When the two costs are close, that is nearly the whole prize. -/
+theorem deterring_count_costs_skilled {V cs cf n : ℝ} (hcf : 0 < cf) (hcs : 0 ≤ cs)
+    (hdeter : V ≤ n * cf) : V * (cs / cf) ≤ n * cs := by
+  have h : n * cs = n * cf * (cs / cf) := by field_simp
+  rw [h]
+  exact mul_le_mul_of_nonneg_right hdeter (div_nonneg hcs hcf.le)
+
 /-- **What an imperfect exam can protect.** Someone who lacks the skill passes the exam with
 probability `β` and pays `a` for the attempt. Trying is not worth it exactly when the prize is at
 most `a / β`. -/

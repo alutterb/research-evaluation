@@ -59,6 +59,7 @@ open ResearchEvaluation
 #print axioms imitation_loses_above
 #print axioms value_eq_fake_cost
 #print axioms credibility_eq_cost_over_prize
+#print axioms deterring_count_costs_skilled
 #print axioms exam_deters_iff
 #print axioms exam_credential_value
 #print axioms exam_attempt_gains_nothing
