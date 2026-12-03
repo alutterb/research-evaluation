@@ -87,4 +87,32 @@ most `a / β`. -/
 theorem exam_deters_iff {V a β : ℝ} (hβ : 0 < β) : β * V ≤ a ↔ V ≤ a / β := by
   rw [le_div_iff₀ hβ, mul_comm]
 
+/-- **An exam as a credential.** Suppose the only way to get the credential without the skill is
+an exam that passes an unprepared person with probability `β` and costs `a` per attempt. Then
+imitators enter until an attempt gains nothing, and the credential is worth `a / β`. -/
+theorem exam_credential_value {V a β h : ℝ} (hh : 0 < h) (ha : 0 < a) (hβ : 0 < β)
+    (hV : a / β < V) :
+    credentialValue V h (breakEvenImitators V (a / β) h) = a / β :=
+  value_eq_fake_cost hh (div_pos ha hβ) hV
+
+/-- At that point one attempt at the exam gains an unprepared person nothing on average. -/
+theorem exam_attempt_gains_nothing {V a β h : ℝ} (hh : 0 < h) (ha : 0 < a) (hβ : 0 < β)
+    (hV : a / β < V) :
+    β * credentialValue V h (breakEvenImitators V (a / β) h) - a = 0 := by
+  rw [exam_credential_value hh ha hβ hV]
+  field_simp
+  ring
+
+/-- **When learning beats guessing.** Let the credential be worth `W` to a holder. An unprepared
+attempt gains `β * W - a` on average. Learning the material first costs `L` and then passes, so it
+gains `W - L`. If learning costs less than `a / β`, then whenever an unprepared attempt would at
+least break even, learning first does strictly better. Nobody is left who prefers to guess. -/
+theorem learning_beats_guessing {W L a β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) (hL : L < a / β)
+    (hgain : 0 ≤ β * W - a) : β * W - a < W - L := by
+  have hW : a / β ≤ W := by
+    rw [div_le_iff₀ hβ]
+    linarith [mul_comm β W]
+  have ha : β * (a / β) = a := by field_simp
+  nlinarith [mul_nonneg (sub_nonneg.mpr hβ1) (sub_nonneg.mpr hW)]
+
 end ResearchEvaluation

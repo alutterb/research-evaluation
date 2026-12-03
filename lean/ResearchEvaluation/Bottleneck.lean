@@ -79,6 +79,25 @@ theorem humanShare_tendsto_one {f : ℝ} (hf : 0 < f) :
   rwa [div_self hf.ne'] at hshare
 
 /-!
+## When the human steps speed up too
+-/
+
+/-- Time per usable result when the human-speed share also gets faster, by a factor `u`, while the
+rest gets `s` times faster. -/
+noncomputable def timePerResultBoth (f u s : ℝ) : ℝ := f / u + (1 - f) / s
+
+/-- **The cap when the human steps speed up too.** If the human-speed share gets `u` times faster
+and the rest gets `s` times faster, usable results arrive less than `u / f` times faster. The cap
+moves only with `u`, the speedup of the human steps. -/
+theorem speedup_both_lt_cap {f u s : ℝ} (hf : 0 < f) (hf1 : f < 1) (hu : 0 < u) (hs : 0 < s) :
+    1 / timePerResultBoth f u s < u / f := by
+  unfold timePerResultBoth
+  have hrest : 0 < (1 - f) / s := div_pos (by linarith) hs
+  have hfu : 0 < f / u := div_pos hf hu
+  calc 1 / (f / u + (1 - f) / s) < 1 / (f / u) := one_div_lt_one_div_of_lt hfu (by linarith)
+    _ = u / f := one_div_div f u
+
+/-!
 ## A fixed budget
 
 A funder spends a budget `B`. Each usable result costs `h` of human time and `k` of compute.
@@ -131,5 +150,24 @@ theorem results_gain_le {B g h k : ℝ} (hB : 0 < B) (hg : 0 ≤ g) (hh : 0 < h)
   have hhk : 0 < h + k := by linarith
   rw [add_zero, div_div_div_cancel_left₀ _ _ hB.ne']
   exact div_le_div_of_nonneg_left hgh.le hh (by linarith)
+
+/-!
+## Human hours
+
+Before AI, `N₀` usable results each took `g + h` of human time (`g` for producing, `h` for the
+human-speed work). After AI, `N₁` usable results each take `h` of human time.
+-/
+
+/-- **What human hours depend on.** Human hours after AI, divided by human hours before, equal
+the growth in the number of usable results times the human-speed share `h / (g + h)`. -/
+theorem humanHours_ratio (N₀ N₁ g h : ℝ) :
+    (N₁ * h) / (N₀ * (g + h)) = (N₁ / N₀) * (h / (g + h)) :=
+  mul_div_mul_comm N₁ h N₀ (g + h)
+
+/-- Human hours are at least what they were exactly when the number of usable results grows by
+at least `(g + h) / h`, which is `1 / f` for the human-speed share `f = h / (g + h)`. -/
+theorem humanHours_kept_iff {N₀ N₁ g h : ℝ} (hN : 0 < N₀) (hh : 0 < h) :
+    N₀ * (g + h) ≤ N₁ * h ↔ (g + h) / h ≤ N₁ / N₀ := by
+  rw [div_le_div_iff₀ hh hN, mul_comm N₀ (g + h)]
 
 end ResearchEvaluation

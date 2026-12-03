@@ -56,10 +56,14 @@ open ResearchEvaluation
 #print axioms value_eq_fake_cost
 #print axioms credibility_eq_cost_over_prize
 #print axioms exam_deters_iff
+#print axioms exam_credential_value
+#print axioms exam_attempt_gains_nothing
+#print axioms learning_beats_guessing
 
 -- Human attention sets the pace.
 #print axioms speedup_lt_cap
 #print axioms speedup_tendsto_cap
+#print axioms speedup_both_lt_cap
 #print axioms humanShare_strictMono
 #print axioms humanShare_tendsto_one
 #print axioms resultsBought_le_cap
@@ -67,6 +71,8 @@ open ResearchEvaluation
 #print axioms humanPay_antitone_in_compute
 #print axioms humanPay_free_compute
 #print axioms results_gain_le
+#print axioms humanHours_ratio
+#print axioms humanHours_kept_iff
 
 -- Scoring a bet.
 #print axioms brier_gap
