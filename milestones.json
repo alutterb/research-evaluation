@@ -14,5 +14,13 @@
     "chunk": "chunks/01-signal.md",
     "review": "reviews/01-signal-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "What the fixes cost to fake",
+    "summary": "Most fixes now being tried, such as signed statements and caps on submissions, cost almost nothing for a person who does not understand the paper, so they cannot restore its standing. A supervised exam on the paper can, once a blind attempt costs more than it is likely to win, and people who can learn the paper cheaply then learn it instead of gambling.",
+    "chunk": "chunks/02-instruments.md",
+    "review": "reviews/02-instruments-round2.md",
+    "rounds": 2
   }
 ]
