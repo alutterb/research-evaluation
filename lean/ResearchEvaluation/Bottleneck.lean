@@ -186,4 +186,12 @@ theorem humanHours_kept_iff {N₀ N₁ g h : ℝ} (hN : 0 < N₀) (hh : 0 < h) :
     N₀ * (g + h) ≤ N₁ * h ↔ (g + h) / h ≤ N₁ / N₀ := by
   rw [div_le_div_iff₀ hh hN, mul_comm N₀ (g + h)]
 
+/-- The less human time a usable result needs, the more the number of results has to grow for
+human hours to be kept: the threshold `(g + h) / h` of `humanHours_kept_iff` rises as `h` falls. -/
+theorem hours_threshold_strictAnti {g h₁ h₂ : ℝ} (hg : 0 < g) (hh₁ : 0 < h₁) (hh : h₁ < h₂) :
+    (g + h₂) / h₂ < (g + h₁) / h₁ := by
+  have hh₂ : 0 < h₂ := by linarith
+  rw [div_lt_div_iff₀ hh₂ hh₁]
+  nlinarith [mul_pos hg (sub_pos.mpr hh)]
+
 end ResearchEvaluation
