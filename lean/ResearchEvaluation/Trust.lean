@@ -11,12 +11,13 @@ and a right one passes with chance `r`.
 
 The results. The share of passed results that are wrong is `e * m / (e * m + (1 - e) * r)`. It is
 at most `e` exactly when the check passes wrong results no more readily than right ones. It falls
-as the miss rate falls and is zero when the check misses nothing. A second check lowers it only
-through the share of the first check's misses that the second one also misses. A run of `n`
-audited results with none wrong has a chance below one in twenty whenever at least `3 / n` of the
-results are wrong. Last, a person's own check of a passed result costs less than the loss it
-prevents exactly when the cost of a mistake is above a line that rises as the first check gets
-better.
+as the miss rate falls and is zero when the check misses nothing. A second check, run on what
+passed the first, lowers it exactly when it passes the first check's misses no more readily than
+it passes right results. A run of `n` audited results with none wrong has a chance below one in
+twenty whenever at least `3 / n` of the results are wrong, and a chance above one in twenty when
+the run is a little shorter than that. Last, a person's own check of a passed result costs less
+than the loss it prevents exactly when the cost of a mistake is above a line that rises as the
+first check gets better.
 -/
 
 @[expose] public section
@@ -75,29 +76,49 @@ theorem miss_rate_needed_iff {e m r δ : ℝ} (he : 0 ≤ e) (he1 : e < 1) (hm :
   rw [errorAfterCheck, div_le_iff₀ hD]
   constructor <;> intro h <;> nlinarith [h]
 
-/-- **A second check.** Let the first check miss a share `m₁` of wrong results, and let the second
-miss a share `m₂` of the wrong results that the first one missed. A wrong result then passes both
-with chance `m₁ * m₂`, and the second check never raises the share of passed results that are
-wrong. Here `r` is the chance that a right result passes both. -/
-theorem second_check_helps {e m₁ m₂ r : ℝ} (he : 0 ≤ e) (he1 : e < 1) (hm₁ : 0 ≤ m₁)
-    (hm₂ : 0 ≤ m₂) (hm₂1 : m₂ ≤ 1) (hr : 0 < r) :
-    errorAfterCheck e (m₁ * m₂) r ≤ errorAfterCheck e m₁ r :=
-  errorAfterCheck_mono_miss he he1 (mul_nonneg hm₁ hm₂) (mul_le_of_le_one_right hm₁ hm₂1) hr
+/-- **A second check.** A second check is run on what passed the first. It passes a wrong result
+that the first check missed with chance `m₂`, and a right result that the first check passed with
+chance `r₂`. A wrong result then passes both with chance `m₁ * m₂`, and a right one with chance
+`r₁ * r₂`. The second check lowers the share of passed results that are wrong, or leaves it where
+it was, exactly when `m₂ ≤ r₂`: it must pass the first check's misses no more readily than it
+passes right results. -/
+theorem second_check_helps_iff {e m₁ m₂ r₁ r₂ : ℝ} (he : 0 < e) (he1 : e < 1) (hm₁ : 0 < m₁)
+    (hm₂ : 0 ≤ m₂) (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) :
+    errorAfterCheck e (m₁ * m₂) (r₁ * r₂) ≤ errorAfterCheck e m₁ r₁ ↔ m₂ ≤ r₂ := by
+  have hD₁ := pass_chance_pos he.le he1 hm₁.le hr₁
+  have hD₂ := pass_chance_pos he.le he1 (mul_nonneg hm₁.le hm₂) (mul_pos hr₁ hr₂)
+  have hpos : 0 < e * m₁ * ((1 - e) * r₁) :=
+    mul_pos (mul_pos he hm₁) (mul_pos (by linarith) hr₁)
+  have key : e * m₁ * (e * (m₁ * m₂) + (1 - e) * (r₁ * r₂))
+      - e * (m₁ * m₂) * (e * m₁ + (1 - e) * r₁) = e * m₁ * ((1 - e) * r₁) * (r₂ - m₂) := by ring
+  rw [errorAfterCheck, errorAfterCheck, div_le_div_iff₀ hD₂ hD₁]
+  constructor
+  · intro h
+    have h1 : 0 ≤ e * m₁ * ((1 - e) * r₁) * (r₂ - m₂) := by linarith
+    have h2 := (mul_nonneg_iff_of_pos_left hpos).mp h1
+    linarith
+  · intro h
+    have h1 : 0 ≤ e * m₁ * ((1 - e) * r₁) * (r₂ - m₂) := mul_nonneg hpos.le (by linarith)
+    linarith
 
-/-- **A second check with the same blind spots adds nothing.** If the second check misses every
-wrong result that the first one missed (`m₂ = 1`), the share of passed results that are wrong is
-what it was after the first check alone. -/
-theorem second_check_copy (e m₁ r : ℝ) :
-    errorAfterCheck e (m₁ * 1) r = errorAfterCheck e m₁ r := by
-  rw [mul_one]
+/-- **A second check that cannot tell right from wrong adds nothing.** If the second check passes
+the first check's misses exactly as readily as it passes right results (`m₂ = r₂ = t`), the share
+of passed results that are wrong is what it was after the first check alone. A second check that
+passes everything is the case `t = 1`. -/
+theorem second_check_copy {e m₁ r₁ t : ℝ} (ht : t ≠ 0) :
+    errorAfterCheck e (m₁ * t) (r₁ * t) = errorAfterCheck e m₁ r₁ := by
+  unfold errorAfterCheck
+  have h : e * (m₁ * t) + (1 - e) * (r₁ * t) = (e * m₁ + (1 - e) * r₁) * t := by ring
+  rw [h, ← mul_assoc, mul_div_mul_right _ _ ht]
 
-/-- **What counts in a second check is what it misses among the first check's misses.** Of two
-candidate second checks, the one that misses a smaller share of the first check's misses leaves a
-smaller share of passed results wrong, whatever either does on the rest. -/
-theorem fewer_shared_misses_lower_error {e m₁ m₂ m₂' r : ℝ} (he : 0 ≤ e) (he1 : e < 1)
-    (hm₁ : 0 ≤ m₁) (hm₂ : 0 ≤ m₂) (hm : m₂ ≤ m₂') (hr : 0 < r) :
-    errorAfterCheck e (m₁ * m₂) r ≤ errorAfterCheck e (m₁ * m₂') r :=
-  errorAfterCheck_mono_miss he he1 (mul_nonneg hm₁ hm₂) (mul_le_mul_of_nonneg_left hm hm₁) hr
+/-- **Fewer shared misses.** Of two candidate second checks that pass right results equally often,
+the one that misses a smaller share of the first check's misses leaves no larger a share of passed
+results wrong. -/
+theorem fewer_shared_misses_lower_error {e m₁ m₂ m₂' r₁ r₂ : ℝ} (he : 0 ≤ e) (he1 : e < 1)
+    (hm₁ : 0 ≤ m₁) (hm₂ : 0 ≤ m₂) (hm : m₂ ≤ m₂') (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) :
+    errorAfterCheck e (m₁ * m₂) (r₁ * r₂) ≤ errorAfterCheck e (m₁ * m₂') (r₁ * r₂) :=
+  errorAfterCheck_mono_miss he he1 (mul_nonneg hm₁ hm₂) (mul_le_mul_of_nonneg_left hm hm₁)
+    (mul_pos hr₁ hr₂)
 
 /-- **A clean run is unlikely unless errors are rare.** If a share `p` of results are wrong, the
 chance that `n` results drawn independently are all right is `(1 - p) ^ n`. That is at most
@@ -136,16 +157,50 @@ theorem rule_of_three {p : ℝ} (hp : p ≤ 1) (n : ℕ) (h : 3 ≤ p * n) : (1 
   have h3 := exp_neg_three_lt
   linarith
 
-/-- **Too few audits cannot do it.** If a share `p` of results are wrong and `p * n ≤ 19 / 20`,
-then a run of `n` independently drawn results with none wrong has a chance of at least one in
-twenty. So a clean run shorter than about `1 / p` cannot rule out an error share of `p` at the
-one-in-twenty standard. -/
-theorem too_few_audits {p : ℝ} (hp : p ≤ 1) (n : ℕ) (h : p * n ≤ 19 / 20) :
-    1 / 20 ≤ (1 - p) ^ n := by
-  have hb : 1 + (n : ℝ) * (-p) ≤ (1 + -p) ^ n := one_add_mul_le_pow (by linarith) n
-  have e : (1 + -p) = 1 - p := by ring
-  rw [e] at hb
-  nlinarith [hb, h]
+/-- **An audit that misses some errors.** The rule of three takes the audit to catch every wrong
+result it looks at. If it catches one only with chance `a`, an audited result shows up as wrong
+with chance `p * a`, and the clean run has to be longer: its chance is below one in twenty once
+`p * a * n` reaches 3. -/
+theorem rule_of_three_imperfect_audit {p a : ℝ} (hpa : p * a ≤ 1) (n : ℕ)
+    (h : 3 ≤ p * a * n) : (1 - p * a) ^ n < 1 / 20 :=
+  rule_of_three hpa n h
+
+/-- `e ^ 2.9` is below 20. -/
+theorem exp_29_10_lt : Real.exp (29 / 10) < 20 := by
+  have h1 : Real.exp (29 / 10) ^ 10 = Real.exp 1 ^ 29 := by
+    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    congr 1
+    norm_num
+  have h2 : Real.exp 1 ^ 29 < (2.7182818286 : ℝ) ^ 29 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  have h3 : (2.7182818286 : ℝ) ^ 29 < 20 ^ 10 := by norm_num
+  have h4 : Real.exp (29 / 10) ^ 10 < 20 ^ 10 := by rw [h1]; exact h2.trans h3
+  exact lt_of_pow_lt_pow_left₀ 10 (by norm_num) h4
+
+/-- **Too few audits cannot do it.** If a share `p` of results are wrong and
+`p * n ≤ 2.9 * (1 - p)`, then a run of `n` independently drawn results with none wrong still has
+a chance above one in twenty. For an error share of 1 in `N` that is every `n` up to
+`2.9 * (N - 1)`. So the `3 / p` of the rule of three cannot be cut by much. -/
+theorem too_few_audits {p : ℝ} (hp : p < 1) (n : ℕ) (h : p * n ≤ 29 / 10 * (1 - p)) :
+    1 / 20 < (1 - p) ^ n := by
+  have h1p : 0 < 1 - p := by linarith
+  have key : Real.exp (-(p / (1 - p))) ≤ 1 - p := by
+    have h := Real.add_one_le_exp (p / (1 - p))
+    have hx : p / (1 - p) + 1 = (1 - p)⁻¹ := by field_simp; ring
+    rw [hx] at h
+    rw [Real.exp_neg]
+    exact inv_le_of_inv_le₀ h1p h
+  have hn : p / (1 - p) * n ≤ 29 / 10 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ h1p]
+    linarith
+  calc (1 : ℝ) / 20 < Real.exp (-(29 / 10)) := by
+        rw [Real.exp_neg, one_div]
+        exact inv_strictAnti₀ (Real.exp_pos _) exp_29_10_lt
+    _ ≤ Real.exp (n * -(p / (1 - p))) := by
+        apply Real.exp_le_exp.mpr
+        linarith
+    _ = Real.exp (-(p / (1 - p))) ^ n := Real.exp_nat_mul _ n
+    _ ≤ (1 - p) ^ n := pow_le_pow_left₀ (Real.exp_pos _).le key n
 
 /-- **When a person's check pays.** Let a passed result be wrong with chance `p`, and let a
 mistake cost `L`. A person who checks the result before answering for it catches a share `k` of

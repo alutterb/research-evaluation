@@ -110,11 +110,12 @@ open ResearchEvaluation
 #print axioms errorAfterCheck_mono_miss
 #print axioms errorAfterCheck_no_miss
 #print axioms miss_rate_needed_iff
-#print axioms second_check_helps
+#print axioms second_check_helps_iff
 #print axioms second_check_copy
 #print axioms fewer_shared_misses_lower_error
 #print axioms clean_run_le_exp
 #print axioms rule_of_three
+#print axioms rule_of_three_imperfect_audit
 #print axioms too_few_audits
 #print axioms signature_pays_iff
 #print axioms signature_line_rises
