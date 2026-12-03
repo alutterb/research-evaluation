@@ -131,6 +131,7 @@ open ResearchEvaluation
 #print axioms spending_kept
 #print axioms spending_rises
 #print axioms spending_rises_iff
+#print axioms below_proportional_of_outlay_kept_above_base
 #print axioms humanHours_rise_iff
 #print axioms humanHours_kept
 #print axioms humanHours_fall

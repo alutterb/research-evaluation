@@ -67,6 +67,21 @@ theorem spending_rises_iff {A ε c c' : ℝ} (hA : 0 < A) (hc' : 0 < c') (hcc : 
       exact lt_irrefl _ h
   · exact spending_rises hA hc' hcc
 
+/-- **A credit paid only above a base.** Suppose a result gets cheaper at the margin (`c' < c`),
+and the buyer's own outlay stays the same once a positive amount `x` is added to the spending at
+the new cost. Here `x` stands for the part of the outlay that a credit paid only above a base does
+not lower. Then spending at the new cost is below spending at the old one, and in this model that
+means buying responds less than in proportion (`ε < 1`). -/
+theorem below_proportional_of_outlay_kept_above_base {A ε c c' x : ℝ} (hA : 0 < A) (hc' : 0 < c')
+    (hcc : c' < c) (hx : 0 < x) (hkept : spending A ε c' + x = spending A ε c) : ε < 1 := by
+  by_contra hε
+  rcases eq_or_lt_of_le (not_lt.mp hε) with h1 | h1
+  · have hk : spending A 1 c' = spending A 1 c := spending_kept (hc'.trans hcc) hc'
+    rw [← h1] at hkept
+    linarith
+  · have hr := spending_rises hA hc' hcc h1
+    linarith
+
 /-- Hours of human work, when each result takes `h` hours at wage `w` and that is its whole
 cost. -/
 noncomputable def humanHoursDemanded (A ε w h : ℝ) : ℝ := h * resultsDemanded A ε (w * h)
