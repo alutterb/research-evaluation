@@ -261,10 +261,14 @@ Checked 2026-12-03. Read: the abstract. The article itself was not read.
 - For events "that have not yet occurred in a finite number of patients (n)": "upper limit of 95% confidence interval = maximum risk = 3/n (for n > 30)".
 
 **[Kim-errors]** Elliot Kim, Avi Garg, Kenny Peng, Nikhil Garg. "Correlated Errors in Large Language Models." arXiv:2506.07962, 9 June 2025. https://arxiv.org/abs/2506.07962. The arXiv record says "Accepted to ICML 2025".
-Checked 2026-12-03. Read: the arXiv abstract. The paper itself was not read.
+Checked 2026-12-03. Read: the arXiv abstract first, and later the same day the paper's introduction, its section 4 (the case study of one model judging others, with Figure 2) and its conclusion. The other sections and the appendix were not read.
 - "We conduct a large-scale empirical evaluation on over 350 LLMs overall, using two popular leaderboards and a resume-screening task."
 - "on one leaderboard dataset, models agree 60% of the time when both models err".
 - "larger and more accurate models have highly correlated errors, even with distinct architectures and providers".
+- "Finally, we show the effects of correlation in two downstream tasks: LLM-as-judge evaluation and hiring".
+- The data, from the introduction: "Responses of 349 LLMs on 12,032 multiple choice questions on a HuggingFace leaderboard, 71 LLMs on 14,042 multiple choice questions on the Helm leaderboard". The 60% is from the second of these: "pairs of models agree on average about 60% of the time when both models are incorrect (choosing between incorrect answers uniformly at random would lead to an agreement rate of 1/3)".
+- One model judging others, from section 4: "a judge model is used to evaluate the accuracy of other models". The judge's own answers stand in for the right answers. "each judge systematically inflates the accuracy of models that are less accurate than itself, due to correlated errors (the judge marks incorrect answers as correct if both models agree on the incorrect answer)". The authors' advice: "it is important to calibrate error metrics for each model-judge pair using ground-truth data".
+- Its own limit: "our analysis is limited to a subset of tasks on which homogeneity may be a concern". The judging is of answers to multiple-choice questions. Nothing in the parts read is about reviewing papers.
 
 **[ICMJE]** International Committee of Medical Journal Editors. "Defining the Role of Authors and Contributors." Section II.A of the Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals. https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html
 Checked 2026-12-03. Read: the page in full, as served that day.
