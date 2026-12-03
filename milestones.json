@@ -46,5 +46,13 @@
     "chunk": "chunks/05-conduct.md",
     "review": "reviews/05-conduct-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Who pays",
+    "summary": "A government that funds basic research is buying results it can use, and those still need people to choose, check and understand them, so holding the budget buys more science and keeps paying people. For universities the answer is only partial: supervised exams keep a degree from being faked, but they do nothing if employers come to pay less for what graduates know.",
+    "chunk": "chunks/06-funders.md",
+    "review": "reviews/06-funders-round3.md",
+    "rounds": 3
   }
 ]
