@@ -6,5 +6,13 @@
     "chunk": "chunks/00-plan.md",
     "review": "reviews/00-plan-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Why papers lost their standing",
+    "summary": "A paper used to show that its author understood the field, and AI now writes papers for people who do not. Data and a short proof show that a credential anyone can fake ends up worth only what it costs to fake, so the fix has to make faking expensive.",
+    "chunk": "chunks/01-signal.md",
+    "review": "reviews/01-signal-round2.md",
+    "rounds": 2
   }
 ]

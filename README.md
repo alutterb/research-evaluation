@@ -20,7 +20,7 @@ It argues that AI-generated manuscripts no longer show that a person understood 
 |---|---|
 | `chunks/` | The write-up, one section per file. `00-plan.md` is the plan. |
 | `reviews/` | Every review, including the rounds that did not pass. `<chunk>-round<k>.md` is the reviewer's raw output and ends with its `SCORE:` line. It is written once and never edited. `<chunk>-round<k>-lake-build.txt` is the Lean build log for that round. |
-| `responses/` | What the researcher changed after a review that did not pass, and what it declined to change. |
+| `responses/` | What the researcher changed after a review that did not pass, and what it declined to change. After a review that passed, a note on any qualification it left and where that is dealt with. |
 | `sources/ledger.md` | Every source cited, with its link and the exact words the write-up relies on. |
 | `lean/` | The math, as a Lean 4 project. `lean/Audit.lean` fails the build if a proof is unfinished or an axiom was added. |
 | `loop/` | The reviewer's instructions (`reviewer-prompt.md`), its read-only tool setup (`reviewer-opencode.json`) and the script that runs one review (`review.sh`). |
