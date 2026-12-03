@@ -1,0 +1,138 @@
+[
+  {
+    "date": "2026-12-02",
+    "title": "Plan accepted",
+    "summary": "The write-up will argue that AI made research results cheap while human understanding stayed expensive, so research should be judged and paid for by understanding. It proposes asking for three records with every claim: a result that was checked, a person who passed an exam on it, and a dated prediction that is scored later.",
+    "chunk": "chunks/00-plan.md",
+    "review": "reviews/00-plan-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Why papers lost their standing",
+    "summary": "A paper used to show that its author understood the field, and AI now writes papers for people who do not. Data and a short proof show that a credential anyone can fake ends up worth only what it costs to fake, so the fix has to make faking expensive.",
+    "chunk": "chunks/01-signal.md",
+    "review": "reviews/01-signal-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "What the fixes cost to fake",
+    "summary": "Most fixes now being tried, such as signed statements and caps on submissions, cost almost nothing for a person who does not understand the paper, so they cannot restore its standing. A supervised exam on the paper can, once a blind attempt costs more than it is likely to win, and people who can learn the paper cheaply then learn it instead of gambling.",
+    "chunk": "chunks/02-instruments.md",
+    "review": "reviews/02-instruments-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Human attention sets the pace",
+    "summary": "However fast AI produces results, each one is usable only after a person has chosen it, checked it and understood it, so those human steps limit how fast usable science arrives. A short proof shows that a funder who keeps its budget then pays mostly for those steps, and whether research jobs survive depends on funders spending the savings on more results.",
+    "chunk": "chunks/03-attention.md",
+    "review": "reviews/03-attention-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Three receipts",
+    "summary": "A paper used to show three things at once: that the result is right, that someone understands it, and that the authors knew where they were going. This section asks for a separate record of each: a claim checked by someone other than the author, a person who passed a supervised exam on the result, and a dated forecast that is scored when its date comes.",
+    "chunk": "chunks/04-system.md",
+    "review": "reviews/04-system-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "How to work",
+    "summary": "Seven working habits follow from the earlier sections, such as letting the AI do the producing and saying so, signing only what you could be examined on, and placing dated bets on what you expect. Studies of AI at work suggest it narrows the gap between experts and novices on settled tasks, and whether experts pull ahead on new problems is still a guess.",
+    "chunk": "chunks/05-conduct.md",
+    "review": "reviews/05-conduct-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Who pays",
+    "summary": "A government that funds basic research is buying results it can use, and those still need people to choose, check and understand them, so holding the budget buys more science and keeps paying people. For universities the answer is only partial: supervised exams keep a degree from being faked, but they do nothing if employers come to pay less for what graduates know.",
+    "chunk": "chunks/06-funders.md",
+    "review": "reviews/06-funders-round3.md",
+    "rounds": 3
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Where it could be wrong",
+    "summary": "The strongest objections are that AI may take over the checking and choosing as well, and that employers may come to pay less for people who know things; the section says what it can and cannot answer to each. It lists five measurements that would settle the open points and places three dated forecasts of its own, to be scored later.",
+    "chunk": "chunks/07-limits.md",
+    "review": "reviews/07-limits-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The opening and the close",
+    "summary": "The abstract, introduction and conclusion put the answer in one line: AI made results cheap and left human understanding expensive, so judge and pay for what is still expensive. They set the write-up's answers beside the white paper's four questions and say plainly what has not been measured.",
+    "chunk": "chunks/08-frame.md",
+    "review": "reviews/08-frame-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The full write-up",
+    "summary": "The whole argument in one piece: AI made results cheap and left human understanding expensive, so research should be judged and paid for by three records, a checked claim, an examined person and a scored bet. It says what each record costs to fake, who has a reason to pay for them, and which measurements would show the idea is wrong.",
+    "chunk": "paper.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 1
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The author redirects the loop",
+    "summary": "After the first write-up passed, the author stepped in: faking is not necessarily the issue, because with proper guardrails some of a model's results can probably be taken as true. The second pass grants this and asks how people then fit in, and what a result is worth on its own when nobody may have understood it.",
+    "chunk": "input/author-direction-2026-12-03.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 0
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: the plan",
+    "summary": "The plan for the second pass keeps two accounts: a result is valued by its checks and its uses, with no person required, and a person is credited for the question they asked, the results they signed for and what they did with them. It also writes down two predictions before any of the new sections exists.",
+    "chunk": "chunks/v2-00-plan.md",
+    "review": "reviews/v2-00-plan-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: what trust costs",
+    "summary": "Trusting a machine-made result means knowing how often results that passed the same checks turn out wrong. That number has to be earned, with about 300 independent audits and no error to rule out 1 wrong in 100, and a person's own check on top is worth its cost only when a mistake would be expensive compared with the check.",
+    "chunk": "chunks/v2-01-trust.md",
+    "review": "reviews/v2-01-trust-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: two accounts",
+    "summary": "Keep two records where a paper kept one: a result is valued by its checks and its uses, whether or not anyone understood it, and a person is credited for the question they asked, what they signed for and what they did with it. In the section's model of pay, cheaper results raise researchers' total pay only if buying grows more than in proportion or people's share of the cost rises.",
+    "chunk": "chunks/v2-02-accounts.md",
+    "review": "reviews/v2-02-accounts-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: tests and limits",
+    "summary": "Even with every proof accepted by the proof checker, the reviewing model found something wrong in 11 of 24 review rounds, mostly prose that claimed more than the checked result behind it. The two accounts stop working where no check is known to pass wrong results only rarely, and outside formal proof we found no such check for research.",
+    "chunk": "chunks/v2-03-tests.md",
+    "review": "reviews/v2-03-tests-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: the frame",
+    "summary": "Before any review of the second pass, the plan predicted that every proof would pass and the reviewer would still find prose claiming more than the checked result behind it; that held over the 8 rounds it covered, though most of what the reviewer called wrong in those rounds was of other kinds. The frame puts the five claims first, each with what would show it false, and says that no person's signature is on record for any result.",
+    "chunk": "chunks/v2-04-frame.md",
+    "review": "reviews/v2-04-frame-round2.md",
+    "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: the write-up",
+    "summary": "If a machine's results can be trusted, a result can be valued by its checks and its uses with no person involved, and a person is credited for the question they asked beforehand, the results they signed for and what they did with them. This rests on an argument, machine-checked arithmetic and one project's record, and we know of no person outside the project who has tested it.",
+    "chunk": "paper-v2.md",
+    "review": "reviews/paper-v2-round1.md",
+    "rounds": 1
+  }
+]
