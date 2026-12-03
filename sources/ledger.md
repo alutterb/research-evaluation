@@ -198,7 +198,7 @@ Checked 2026-12-02. Read: the InfoBrief text and Table 1 (downloaded as a spread
 ## Theory the arguments start from
 
 **[Spence]** A. Michael Spence. "Signaling in Retrospect and the Informational Structure of Markets." Prize Lecture, 8 December 2001. https://www.nobelprize.org/uploads/2018/06/spence-lecture.pdf
-Checked 2026-12-02. Read: the introduction and the job market signaling model (the first sections). The lecture retells the model of his "Job Market Signaling", Quarterly Journal of Economics 87(3), August 1973, starting at page 355, https://doi.org/10.2307/1882010. The 1973 article is behind a paywall and was not read.
+Checked 2026-12-02. Read: the introduction and the job market signaling model (the first sections). The lecture retells the model of Spence's "Job Market Signaling", Quarterly Journal of Economics 87(3), August 1973, starting at page 355, https://doi.org/10.2307/1882010. The 1973 article is behind a paywall and was not read.
 - Why a signal can carry information: "The signal actually does distinguish low- and high-productivity people and the reason it is able to do so is that the cost of the signal is negatively correlated with the unseen characteristic that is valuable to employers, in this case productivity itself."
 - What happens when the cost is the same for everyone: "When signaling costs are the same one can never prevent group 1 from imitating group 2 behavior when it is to their advantage to do so." Group 1 is the low-productivity group.
 - The two incentives: "the incentive of the high-quality product owners to distinguish themselves and the incentive of the low-quality owners to imitate the signal so as to obscure the distinction is fairly clear."
@@ -208,7 +208,7 @@ Checked 2026-12-02. Read: the introduction and the job market signaling model (t
 Checked 2026-12-02. Read in full, in the reprint in IEEE Solid-State Circuits Society News, Summer 2007, pp. 19–20 (copy at https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf).
 - "the effort expended on achieving high parallel processing rates is wasted unless it is accompanied by achievements in sequential processing rates of very nearly the same magnitude."
 - "Overhead alone would then place an upper limit on throughput of five to seven times the sequential processing rate, even if the housekeeping were done in a separate processor."
-- Note: the reprint's editors write that the paper "has no equations and only a single figure." The formula 1 / (f + (1 − f) / s) is the later textbook form of his argument. It is stated and proved in `lean/ResearchEvaluation/Bottleneck.lean`.
+- Note: the reprint's editors write that the paper "has no equations and only a single figure." The formula 1 / (f + (1 − f) / s) is the later textbook form of Amdahl's argument. It is stated and proved in `lean/ResearchEvaluation/Bottleneck.lean`.
 
 **[Aghion-Jones-Jones]** Philippe Aghion, Benjamin F. Jones, Charles I. Jones. "Artificial Intelligence and Economic Growth." Chapter 9 of The Economics of Artificial Intelligence: An Agenda, University of Chicago Press, 2019, pp. 237–290. https://doi.org/10.7208/chicago/9780226613475.003.0009 (copy read: https://web.stanford.edu/~chadj/AJJ-AIandGrowth.pdf)
 Checked 2026-12-02. Read: the introduction, the passage "Baumol Tasks and Natural Laws" and the conclusion. The models in between were not checked.
@@ -252,9 +252,9 @@ Checked 2026-12-03. Read: section 1, the introduction with its outline of the ap
 Checked 2026-12-03. Read in full. The argument has critics in philosophy of science, whose replies were not read. Only its core is used here.
 - "since no scientific hypothesis is ever completely verified, in accepting a hypothesis the scientist must make the decision that the evidence is sufficiently strong"
 - "How sure we need to be before we accept a hypothesis will depend on how serious a mistake would be."
-- His examples: a hypothesis that a toxic ingredient of a drug is not present in lethal quantity needs a high degree of confidence, and a hypothesis that a lot of machine-stamped belt buckles is not defective needs less.
-- On choosing problems, a view he reports from others and does not rest on: "in order to select, say among alternative problems, the scientist must make a value judgment".
-- What he asks for: "objectivity for science lies at least in becoming precise about what value judgments are being and might have been made in a given inquiry".
+- Rudner's examples: a hypothesis that a toxic ingredient of a drug is not present in lethal quantity needs a high degree of confidence, and a hypothesis that a lot of machine-stamped belt buckles is not defective needs less.
+- On choosing problems, a view Rudner reports from others and does not rest on: "in order to select, say among alternative problems, the scientist must make a value judgment".
+- What Rudner asks for: "objectivity for science lies at least in becoming precise about what value judgments are being and might have been made in a given inquiry".
 
 **[Eypasch]** E. Eypasch, R. Lefering, C. K. Kum, H. Troidl. "Probability of adverse events that have not yet occurred: a statistical reminder." BMJ 311(7005):619–620, 1995. https://doi.org/10.1136/bmj.311.7005.619 (abstract read at https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/)
 Checked 2026-12-03. Read: the abstract. The article itself was not read.
@@ -342,6 +342,16 @@ Checked 2026-12-03. Read: the abstract on the NBER page. The paper itself was no
 - "In manufacturing, technology has sharply reduced jobs in recent decades. But before that, for over a century, employment grew, even in industries experiencing rapid technological change. What changed? Demand was highly elastic at first and then became inelastic."
 - "This paper presents a simple model of demand that accurately predicts the rise and fall of employment in the textile, steel and automotive industries."
 
+**[Bloom-Griffith]** Nicholas Bloom, Rachel Griffith, John Van Reenen. "Do R&D tax credits work? Evidence from a panel of countries 1979–1997." Journal of Public Economics 85(1):1–31, 2002. https://doi.org/10.1016/S0047-2727(01)00086-X
+Checked 2026-12-03. Read: the abstract, as shown on the article's page at RePEc (https://ideas.repec.org/a/eee/pubeco/v85y2002i1p1-31.html), which says the abstract was borrowed from another version of the paper. The article itself was not read.
+- What was done: "An econometric model of R&D investment is estimated using a new panel of data on tax changes and R&D spending in nine OECD countries over a 19-year period (1979–1997)."
+- Result: "We estimate that a 10% fall in the cost of R&D stimulates just over a 1% rise in the level of R&D in the short-run, and just under a 10% rise in R&D in the long-run."
+
+**[Hall-VanReenen]** Bronwyn H. Hall, John Van Reenen. "How effective are fiscal incentives for R&D? A review of the evidence." Research Policy 29(4–5):449–469, 2000. https://doi.org/10.1016/S0048-7333(99)00085-2
+Checked 2026-12-03. Read: the abstract, as recorded by OpenAlex (https://api.openalex.org/works/doi:10.1016/S0048-7333(99)00085-2). The article itself was not read.
+- "This paper surveys the econometric evidence on the effectiveness of fiscal incentives for R&D."
+- "In the current (imperfect) state of knowledge we conclude that a dollar in tax credit for R&D stimulates a dollar of additional R&D."
+
 **[Agrawal]** Ajay K. Agrawal, Joshua S. Gans, Avi Goldfarb. "Prediction, Judgment and Complexity: A Theory of Decision Making and Artificial Intelligence." NBER Working Paper 24243, January 2018. https://www.nber.org/papers/w24243
 Checked 2026-12-03. Read: the abstract on the NBER page. The paper itself was not read.
 - "We interpret recent developments in the field of artificial intelligence (AI) as improvements in prediction technology."
@@ -350,4 +360,5 @@ Checked 2026-12-03. Read: the abstract on the NBER page. The paper itself was no
 **[Cohen-Levinthal]** Wesley M. Cohen, Daniel A. Levinthal. "Absorptive Capacity: A New Perspective on Learning and Innovation." Administrative Science Quarterly 35(1), from page 128, March 1990. https://doi.org/10.2307/2393553
 Checked 2026-12-03. Read: the abstract, as recorded by OpenAlex (https://api.openalex.org/works/https://doi.org/10.2307/2393553). The article itself was not read, and the journal's own page was not reached. Crossref gives the first page only.
 - "the ability of a firm to recognize the value of new, external information, assimilate it, and apply it to commercial ends is critical to its innovative capabilities".
+- "lack of investment in an area of expertise early on may foreclose the future development of a technical capability in that area".
 - "We label this capability a firm's absorptive capacity and suggest that it is largely a function of the firm's level of prior related knowledge."

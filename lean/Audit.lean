@@ -138,3 +138,5 @@ open ResearchEvaluation
 #print axioms hoursAtCost_rise_of_cheaper
 #print axioms pay_eq_share_mul_spending
 #print axioms pay_not_rise
+#print axioms pay_not_rise_from_full_share
+#print axioms share_rises_iff

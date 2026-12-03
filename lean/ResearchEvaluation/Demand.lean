@@ -151,4 +151,36 @@ theorem pay_not_rise {A ε w h h' c c' : ℝ} (hA : 0 ≤ A) (hw : 0 ≤ w) (hh 
   exact mul_le_mul hshare hs (mul_nonneg hA (Real.rpow_nonneg hc'.le _))
     (div_nonneg (mul_nonneg hw hh) hc.le)
 
+/-- **Where people's time is the whole cost today.** Suppose people's time is the whole cost of a
+result before (`c = w * h`). Afterwards a result costs no more than before, and at least as much
+as the people's time in it (`w * h' ≤ c'`). The share of its cost that is people's time then
+cannot have risen, so if buying responds no more than in proportion (`ε ≤ 1`), the total pay for
+human work does not rise. -/
+theorem pay_not_rise_from_full_share {A ε w h h' c' : ℝ} (hA : 0 ≤ A) (hw : 0 < w) (hh : 0 < h)
+    (hc' : 0 < c') (hcc : c' ≤ w * h) (hε : ε ≤ 1) (hpeople : w * h' ≤ c') :
+    w * hoursAtCost A ε h' c' ≤ w * hoursAtCost A ε h (w * h) := by
+  refine pay_not_rise hA hw.le hh.le hc' hcc hε ?_
+  have hwh : 0 < w * h := mul_pos hw hh
+  rw [div_self hwh.ne', div_le_one hc']
+  exact hpeople
+
+/-- **When the share that is people's time rises.** Write the cost of a result as the people's
+time in it, `w * h`, plus everything else, `m`. Afterwards these are `w * h'` and `m'`. The share
+of the cost that is people's time rises exactly when the other costs fall by a larger factor than
+the people's time does (`m' / m < h' / h`). -/
+theorem share_rises_iff {w h h' m m' : ℝ} (hw : 0 < w) (hh : 0 < h) (hh' : 0 < h') (hm : 0 < m)
+    (hm' : 0 < m') :
+    w * h / (w * h + m) < w * h' / (w * h' + m') ↔ m' / m < h' / h := by
+  have h1 : 0 < w * h + m := by positivity
+  have h2 : 0 < w * h' + m' := by positivity
+  rw [div_lt_div_iff₀ h1 h2, div_lt_div_iff₀ hm hh]
+  constructor
+  · intro hlt
+    have : w * (h * m') < w * (h' * m) := by nlinarith [hlt]
+    have := lt_of_mul_lt_mul_left this hw.le
+    linarith
+  · intro hlt
+    have : w * (h * m') < w * (h' * m) := mul_lt_mul_of_pos_left (by linarith) hw
+    nlinarith [this]
+
 end ResearchEvaluation
