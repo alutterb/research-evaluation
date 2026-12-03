@@ -1,6 +1,6 @@
 # The sorting runs
 
-Four separate runs of the writing model sorted the reviewer's points and the author's directions by kind. Each part below gives one run: what it was for, the task as it was given and its final report.
+Six separate runs of the writing model sorted the reviewer's points and the author's directions by kind. Each part below gives one run: what it was for, the task as it was given and its final report.
 
 | Run | What it sorted | Where its rows are |
 |---|---|---|
@@ -8,6 +8,8 @@ Four separate runs of the writing model sorted the reviewer's points and the aut
 | Second | The points of the 4 reviews written after that | Added to `v2_review_points.csv` |
 | Repeat, points | The points of all 24 reviews, a second time | `v2_review_points_second_sort.csv` |
 | Repeat, directions | The 17 directions, a second time | `v2_author_directions_second_sort.csv` |
+| Tests, first | The points of the 2 reviews of the section on tests | Added to `v2_review_points.csv` |
+| Tests, second | The same points, sorted independently | Added to `v2_review_points_second_sort.csv` |
 
 # The first sorting run, 3 December 2026
 
@@ -423,3 +425,173 @@ A second fresh run sorted the author's 17 directions again. It was given the sam
 > - The file has LF line endings only. The input had CRLF, so the line endings differ from the input by design.
 >
 > I read only the two files you named, changed nothing in the repository, and created no file other than the output. No output file existed beforehand.
+
+# The two runs on the reviews of the section on tests, also of 3 December 2026
+
+The section on tests was reviewed twice after Figure 4 was drawn. Two fresh runs sorted the points of those two reviews, each with the same instructions and neither with sight of the other's work. The rows of the first were added to `v2_review_points.csv`, and the rows of the second to `v2_review_points_second_sort.csv`, in both cases as the run wrote them. The same replacement of folder names applies, and `<temp>` stands for a temporary folder of the run's own.
+
+Neither run was blind to the earlier sortings. The first of the two reviews discusses Figure 4, the second sorting and this file, because the section it reviews is about them. By its own report the first run also listed the file names in the writer's working folder, and says that it opened none of them.
+
+## The first of the two runs
+
+### The task as given
+
+> You have one self-contained sorting job. Work carefully and literally; do not explore beyond the files named here.
+>
+> Rules for your shell use: never start a shell command with `cd`; use absolute paths. Do not modify, create or delete any file inside the repository at <repo>. Write your output file only into the folder <scratch>/sorted3a/ (create it if missing).
+>
+> 1. Read the instructions in full: <repo>/loop/sorter-prompt.md
+>
+> 2. Read ONLY these review files, each in full, in the folder <repo>/reviews/ :
+> v2-03-tests-round1.md
+> v2-03-tests-round2.md
+> (Each file starts with tool-call lines and a Lean build log; the review itself is the part from "## Wrong" to the final "SCORE:" line. Files are plain text; read them with a file-reading tool, not by guessing.)
+> Do not open any other file in that repository (not the chunks, the plan, the Lean files, the ledger, the README, the data folder or anything else). The instructions say why.
+>
+> 3. Following the instructions exactly, write the CSV to
+> <scratch>/sorted3a/review_points.csv
+> with one row for every numbered point under "## Wrong" and under "## Needs a qualification" in those files (a section that says "None." contributes no rows; leave out "## Wants more"). Columns exactly: review,section,point,title,kind,reason. Copy each bold title exactly as written (use proper CSV quoting, since titles contain commas, quotes and backticks). Keep the rows in file order as listed above, then section order (Wrong first), then point number. Use LF line endings.
+>
+> There is no second table in this job.
+>
+> 4. Check your own output before finishing: parse the CSV with Python's csv module (run python3 with the -I flag), confirm every row has the right number of columns, that `kind` is one of the allowed values, and that the number of rows per review file and section equals the number of numbered points you see in that file. Report the per-file counts.
+>
+> Your final message should give: the output path, the per-file and per-section row counts, the totals by kind for each section, and a list of any points you found hard to place (with the two kinds you were torn between). Do not add opinions about the research.
+
+### The run's final report
+
+> The CSV is written and passes the checks: 6 rows, all from round 1; round 2 says "None." in both sections and contributes nothing.
+>
+> **Output:** `<scratch>/sorted3a/review_points.csv` (header plus 6 rows, UTF-8, LF line endings, columns `review,section,point,title,kind,reason`).
+>
+> **Row counts**
+>
+> | Review file | Wrong | Needs a qualification | Rows |
+> |---|---|---|---|
+> | v2-03-tests-round1.md | 2 | 4 | 6 |
+> | v2-03-tests-round2.md | 0 | 0 | 0 |
+> | Total | 2 | 4 | 6 |
+>
+> **Totals by kind**
+>
+> | Section | A | B | C | D |
+> |---|---|---|---|---|
+> | Wrong | 0 | 0 | 2 | 0 |
+> | Needs a qualification | 2 | 0 | 1 | 1 |
+>
+> **Rows as sorted** (all in v2-03-tests-round1.md)
+>
+> | Section | Point | Kind | Subject |
+> |---|---|---|---|
+> | Wrong | 1 | C | first write-up (`paper.md`) mischaracterized |
+> | Wrong | 2 | C | author said to have read the first write-up |
+> | Needs a qualification | 1 | A | line 70, `pay_eq_share_mul_spending` |
+> | Needs a qualification | 2 | C | line 64, "the one time in the project…" |
+> | Needs a qualification | 3 | D | line 12, what `loop/check_quotes.py` checks |
+> | Needs a qualification | 4 | A | line 60, cite `analysis/data/v2_sorter_run.md` |
+>
+> **Check:** parsed with the csv module under `python3 -I`.
+> - Every row has 6 columns and every `kind` is one of A, B, C, D.
+> - The per-file, per-section counts equal the numbered points in the files, both by my reading and by a separate recount.
+> - Each title equals the bold text of its point, rows are in the required order, and there are no CR bytes.
+>
+> **Hard to place:** five of the six. One reading choice drives the first three. The instructions define a "source" as cited by a key in square brackets, with its passages in the ledger. These points test sentences against project files cited by path. I read the definition literally, so those sentences have no checked thing behind them (C). If a project file cited by path counts as the cited source, all three move to A.
+>
+> 1. **Wrong 1: chose C, torn with A.** The sentences say something other than `paper.md`, which is a project file and not a ledger source.
+> 2. **Wrong 2: chose C, torn with A.** This is the closest call: line 28 cites `input/author-direction-2026-12-03.md` after a quotation, and the title says the claim goes past it. The first ground in the title is the contradiction with line 84. The point also raises a second matter (adding "on record" on lines 62 and 72), so the reason says it is sorted by the first.
+> 3. **Needs a qualification 2: chose C, torn with A.** The reviewer tests the claim against `analysis/data/v2_author_directions.csv`, but the review does not say line 64 cites a notebook number.
+> 4. **Needs a qualification 3: chose D, torn with A.** The sentence overstates what the quote checker covers, but it describes the checking procedure and does not cite a theorem, source or number. C was a third candidate.
+> 5. **Needs a qualification 4: chose A, torn with D.** The request is only to add a citation, which reads as housekeeping. I chose A because the review says the detail is absent from the notebook part that line 60 relies on.
+>
+> Needs a qualification 1 was straightforward (A).
+>
+> **Notes**
+> - "Wants more" points are left out (2 in round 1, 1 in round 2).
+> - In the repository I opened only the sorter prompt and the two review files, and `git status` shows nothing changed.
+> - When checking that the output folder existed I listed the file names in `v2-work`; I opened none of them.
+> - The two helper scripts are outside the repository and the output folder:
+>   - `<temp>/sorted3a-scripts/write_csv.py`
+>   - `<temp>/sorted3a-scripts/check_csv.py`
+
+## The second of the two runs
+
+### The task as given
+
+> You have one self-contained sorting job. Work carefully and literally; do not explore beyond the files named here.
+>
+> Rules for your shell use: never start a shell command with `cd`; use absolute paths. Do not modify, create or delete any file inside the repository at <repo>. Write your output file only into the folder <scratch>/sorted3b/ (create it if missing).
+>
+> 1. Read the instructions in full: <repo>/loop/sorter-prompt.md
+>
+> 2. Read ONLY these review files, each in full, in the folder <repo>/reviews/ :
+> v2-03-tests-round1.md
+> v2-03-tests-round2.md
+> (Each file starts with tool-call lines and a Lean build log; the review itself is the part from "## Wrong" to the final "SCORE:" line. Files are plain text; read them with a file-reading tool, not by guessing.)
+> Do not open any other file in that repository (not the chunks, the plan, the Lean files, the ledger, the README, the data folder or anything else). The instructions say why.
+>
+> 3. Following the instructions exactly, write the CSV to
+> <scratch>/sorted3b/review_points.csv
+> with one row for every numbered point under "## Wrong" and under "## Needs a qualification" in those files (a section that says "None." contributes no rows; leave out "## Wants more"). Columns exactly: review,section,point,title,kind,reason. Copy each bold title exactly as written (use proper CSV quoting, since titles contain commas, quotes and backticks). Keep the rows in file order as listed above, then section order (Wrong first), then point number. Use LF line endings.
+>
+> There is no second table in this job.
+>
+> 4. Check your own output before finishing: parse the CSV with Python's csv module (run python3 with the -I flag), confirm every row has the right number of columns, that `kind` is one of the allowed values, and that the number of rows per review file and section equals the number of numbered points you see in that file. Report the per-file counts.
+>
+> Your final message should give: the output path, the per-file and per-section row counts, the totals by kind for each section, and a list of any points you found hard to place (with the two kinds you were torn between). Do not add opinions about the research.
+
+### The run's final report
+
+> The CSV is written and passes every check you asked for: 6 rows, all from round 1; round 2 says "None." in both sections and contributes nothing.
+>
+> Output: `<scratch>/sorted3b/review_points.csv`
+>
+> ## Row counts
+>
+> | Review file | Wrong | Needs a qualification | Total |
+> |---|---|---|---|
+> | `v2-03-tests-round1.md` | 2 | 4 | 6 |
+> | `v2-03-tests-round2.md` | 0 | 0 | 0 |
+> | Total | 2 | 4 | 6 |
+>
+> ## Totals by kind
+>
+> | Section | A | B | C | D |
+> |---|---|---|---|---|
+> | Wrong | 0 | 0 | 2 | 0 |
+> | Needs a qualification | 2 | 0 | 2 | 0 |
+> | All | 2 | 0 | 4 | 0 |
+>
+> ## Assignments
+>
+> | Section | Point | Kind | Subject |
+> |---|---|---|---|
+> | Wrong | 1 | C | Lines 38 and 104–106 on the first write-up (`paper.md`) |
+> | Wrong | 2 | C | Lines 3, 28 and 38 on what the author read |
+> | Needs a qualification | 1 | A | Line 70, `pay_eq_share_mul_spending` |
+> | Needs a qualification | 2 | C | Line 64, "the one time in the project…" |
+> | Needs a qualification | 3 | C | Line 12, what `loop/check_quotes.py` checks |
+> | Needs a qualification | 4 | A | Line 60, citing `analysis/data/v2_sorter_run.md` |
+>
+> ## Rule behind the A/C split
+>
+> I applied A only where the sentence cites one of the three checked things as the instructions define them: a Lean theorem, a source cited by a bracket key, or a notebook number. That gives A for the Lean theorem on line 70 and the notebook on line 60. Project files cited by path (`paper.md`, the author-direction input file, the quote-check script) were not counted as "sources", so points about them went to C. A looser reading of "source" as any cited document would move the first three hard points below from C to A.
+>
+> ## Hard to place
+>
+> - **Wrong 1, C over A.** The sentence describes `paper.md` and is said to say something other than it. That is A if the first write-up counts as a cited source, C if it does not.
+> - **Wrong 2, C over A.** The title raises the contradiction with line 84 first, so I sorted by that, and the reason says so. The second matter, "going past" the cited input file, has the shape of A.
+> - **Needs a qualification 3, C over A.** The sentence is said to claim more for the quote check than the script does, which fits A's heading. The thing overstated is the checking script, not a theorem, source or number, so I chose C. D was a weaker third, since the point concerns how a process is described.
+> - **Needs a qualification 4, A over D.** The sentence carries a detail that the notebook it cites does not contain, which is A. The remedy asked for is only an added citation, which could be read as D.
+> - **Needs a qualification 2, C with a slight pull to D.** The request is worded as "narrow" a phrase, but the ground given is that the claim is too broad, so C.
+>
+> Needs a qualification 1 was straightforward.
+>
+> ## Checks run
+>
+> - **Parsing:** read with Python's `csv` module under `python3 -I`; the header is exactly `review,section,point,title,kind,reason` and every row has 6 columns.
+> - **Kinds:** every `kind` is one of A, B, C or D.
+> - **Counts:** the rows per file and section match both the numbered points I saw on reading and an independent recount from the files (2, 4, 0, 0).
+> - **Titles:** each was extracted from the file by script, not retyped, and equals the opening bold run of its point, without the `**` markers and with the final full stop.
+> - **Order and format:** rows run in file, section, point order with no duplicates; the file is UTF-8 with LF endings only.
+>
+> I opened only the sorter prompt and the two review files. The repository is unmodified (`git status --porcelain` is empty), and the output folder holds only the CSV.
