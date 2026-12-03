@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "date": "2026-12-02",
+    "title": "Plan accepted",
+    "summary": "The write-up will argue that AI made research results cheap while human understanding stayed expensive, so research should be judged and paid for by understanding. It proposes asking for three records with every claim: a result that was checked, a person who passed an exam on it, and a dated prediction that is scored later.",
+    "chunk": "chunks/00-plan.md",
+    "review": "reviews/00-plan-round2.md",
+    "rounds": 2
+  }
+]
