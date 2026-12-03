@@ -186,12 +186,20 @@ theorem humanHours_kept_iff {N₀ N₁ g h : ℝ} (hN : 0 < N₀) (hh : 0 < h) :
     N₀ * (g + h) ≤ N₁ * h ↔ (g + h) / h ≤ N₁ / N₀ := by
   rw [div_le_div_iff₀ hh hN, mul_comm N₀ (g + h)]
 
-/-- The less human time a usable result needs, the more the number of results has to grow for
-human hours to be kept: the threshold `(g + h) / h` of `humanHours_kept_iff` rises as `h` falls. -/
-theorem hours_threshold_strictAnti {g h₁ h₂ : ℝ} (hg : 0 < g) (hh₁ : 0 < h₁) (hh : h₁ < h₂) :
-    (g + h₂) / h₂ < (g + h₁) / h₁ := by
-  have hh₂ : 0 < h₂ := by linarith
-  rw [div_lt_div_iff₀ hh₂ hh₁]
-  nlinarith [mul_pos hg (sub_pos.mpr hh)]
+/-- Suppose AI also shortens the human-speed work, so that a usable result needs `h'` of human
+time after AI where it needed `g + h` before. Then human hours are at least what they were exactly
+when the number of usable results grows by at least `(g + h) / h'`. -/
+theorem humanHours_kept_iff_shortened {N₀ N₁ g h h' : ℝ} (hN : 0 < N₀) (hh' : 0 < h') :
+    N₀ * (g + h) ≤ N₁ * h' ↔ (g + h) / h' ≤ N₁ / N₀ := by
+  rw [div_le_div_iff₀ hh' hN, mul_comm N₀ (g + h)]
+
+/-- That asks for more growth than `humanHours_kept_iff` does: with `h' < h` the threshold rises
+from `(g + h) / h` to `(g + h) / h'`. -/
+theorem shortened_steps_raise_threshold {g h h' : ℝ} (hg : 0 ≤ g) (hh' : 0 < h') (hlt : h' < h) :
+    (g + h) / h < (g + h) / h' := by
+  have hh : 0 < h := by linarith
+  have hgh : 0 < g + h := by linarith
+  rw [div_lt_div_iff₀ hh hh']
+  exact mul_lt_mul_of_pos_left hlt hgh
 
 end ResearchEvaluation

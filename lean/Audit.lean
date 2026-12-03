@@ -83,7 +83,8 @@ open ResearchEvaluation
 #print axioms results_gain_le
 #print axioms humanHours_ratio
 #print axioms humanHours_kept_iff
-#print axioms hours_threshold_strictAnti
+#print axioms humanHours_kept_iff_shortened
+#print axioms shortened_steps_raise_threshold
 
 -- Scoring a bet.
 #print axioms brier_gap
