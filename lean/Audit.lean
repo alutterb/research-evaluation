@@ -1,0 +1,81 @@
+import ResearchEvaluation
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+/-!
+# Axiom audit
+
+Lean checks every proof when the project is built. This file adds one more check: that no proof
+was left unfinished and no axiom was added. Building it fails unless every declaration in
+`ResearchEvaluation` depends only on Lean's three standard axioms, `propext`, `Classical.choice`
+and `Quot.sound`. An unfinished proof (`sorry`) would show up here as the axiom `sorryAx`.
+
+The file contains no mathematics. Part 1 runs the check over every declaration. Part 2 prints the
+axioms of each theorem the write-up names, so they appear in the build log.
+-/
+
+open Lean Elab Command
+
+/-- `#assert_standard_axioms` fails unless every declaration in a module named
+`ResearchEvaluation.*` depends only on `propext`, `Classical.choice` and `Quot.sound`. -/
+elab "#assert_standard_axioms" : command => do
+  let env ← getEnv
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  -- Collect every declaration that comes from a module of this project.
+  let names := env.constants.fold (init := (#[] : Array Name)) fun acc name _ =>
+    match env.getModuleIdxFor? name with
+    | some idx =>
+      if (`ResearchEvaluation).isPrefixOf env.header.moduleNames[idx.toNat]! then acc.push name
+      else acc
+    | none => acc
+  -- Ask Lean which axioms each one depends on, and keep any that are not allowed.
+  let mut bad : Array MessageData := #[]
+  for name in names do
+    let axioms ← liftCoreM <| collectAxioms name
+    let extra := axioms.filter fun a => !allowed.contains a
+    unless extra.isEmpty do
+      bad := bad.push m!"{name} depends on {extra.toList}"
+  if names.isEmpty then
+    throwError "axiom audit: found no declaration to check"
+  unless bad.isEmpty do
+    throwError "axiom audit failed:\n{MessageData.joinSep bad.toList "\n"}"
+  logInfo m!"axiom audit: {names.size} declarations checked, all depend only on {allowed}"
+
+/-! ### Part 1: every declaration of the project -/
+
+#assert_standard_axioms
+
+/-! ### Part 2: the theorems the write-up names -/
+
+open ResearchEvaluation
+
+-- A credential is worth what it costs to fake.
+#print axioms credibility_antitone
+#print axioms imitation_pays_below
+#print axioms imitation_loses_above
+#print axioms value_eq_fake_cost
+#print axioms credibility_eq_cost_over_prize
+#print axioms exam_deters_iff
+
+-- Human attention sets the pace.
+#print axioms speedup_lt_cap
+#print axioms speedup_tendsto_cap
+#print axioms humanShare_strictMono
+#print axioms humanShare_tendsto_one
+#print axioms resultsBought_le_cap
+#print axioms humanPay_le_budget
+#print axioms humanPay_antitone_in_compute
+#print axioms humanPay_free_compute
+#print axioms results_gain_le
+
+-- Scoring a bet.
+#print axioms brier_gap
+#print axioms honest_is_best
+#print axioms honest_is_uniquely_best
+#print axioms beats_consensus_iff_closer
+
+-- Where expertise still pays.
+#print axioms edge_replace_zero
+#print axioms edge_replace_antitone
+#print axioms edge_multiply
+#print axioms edge_multiply_strictMono
