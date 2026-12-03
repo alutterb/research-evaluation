@@ -126,5 +126,13 @@
     "chunk": "chunks/v2-04-frame.md",
     "review": "reviews/v2-04-frame-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: the write-up",
+    "summary": "If a machine's results can be trusted, meaning that the share of wrong ones among those that pass their checks is known and small enough for the use, then a result can be valued by its checks and its uses with no person involved, and a person is credited for the question they registered beforehand, the results they signed for and what they did with them. The claims rest on an argument, arithmetic that a proof checker accepted and the record of one project; we know of no person outside the project who has tested them, and outside formal proof we found no check on research that is known to pass wrong results only rarely.",
+    "chunk": "paper-v2.md",
+    "review": "reviews/paper-v2-round1.md",
+    "rounds": 1
   }
 ]
