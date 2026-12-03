@@ -78,5 +78,13 @@
     "chunk": "paper.md",
     "review": "reviews/paper-round1.md",
     "rounds": 1
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The author redirects the loop",
+    "summary": "After the first write-up passed, the author stepped in: faking is not necessarily the issue, because with proper guardrails some of a model's results can probably be taken as true. The second pass grants this and asks how people then fit in, and what a result is worth on its own when nobody may have understood it.",
+    "chunk": "input/author-direction-2026-12-03.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 0
   }
 ]

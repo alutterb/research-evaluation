@@ -104,3 +104,34 @@ open ResearchEvaluation
 #print axioms edge_replace_antitone
 #print axioms edge_multiply
 #print axioms edge_multiply_strictMono
+
+-- What "can be trusted" amounts to (second pass).
+#print axioms check_helps_iff
+#print axioms errorAfterCheck_mono_miss
+#print axioms errorAfterCheck_no_miss
+#print axioms miss_rate_needed_iff
+#print axioms second_check_helps
+#print axioms second_check_copy
+#print axioms fewer_shared_misses_lower_error
+#print axioms clean_run_le_exp
+#print axioms rule_of_three
+#print axioms too_few_audits
+#print axioms signature_pays_iff
+#print axioms signature_line_rises
+#print axioms signature_never_pays_without_errors
+#print axioms signature_without_checking_never_pays
+
+-- Does cheaper research buy more of it? (second pass)
+#print axioms spending_eq
+#print axioms resultsDemanded_fixed
+#print axioms spending_falls
+#print axioms spending_kept
+#print axioms spending_rises
+#print axioms spending_rises_iff
+#print axioms humanHours_rise_iff
+#print axioms humanHours_kept
+#print axioms humanHours_fall
+#print axioms hoursAtCost_rise_iff
+#print axioms hoursAtCost_rise_of_cheaper
+#print axioms pay_eq_share_mul_spending
+#print axioms pay_not_rise

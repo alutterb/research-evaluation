@@ -8,7 +8,11 @@ You can read, search and list files. The only shell command you can run is `lake
 
 ## The project
 
-The question is: how should academic research be evaluated and conducted in the age of AI, so that human prestige and economic viability are as high as they can be? The starting point is the author's white paper, `input/white-paper.md`. The plan for the write-up is `chunks/00-plan.md`.
+The question is: how should academic research be evaluated and conducted in the age of AI, so that human prestige and economic viability are as high as they can be? The starting point is the author's white paper, `input/white-paper.md`.
+
+The loop is on its second pass. The first pass produced `paper.md`, following the plan `chunks/00-plan.md`. Its central problem was that a paper no longer shows that its author understood the work. The author then redirected the loop, in the words recorded in `input/author-direction-2026-12-03.md`. The second pass grants that, with stated guardrails in place, a model's scientific results can be taken as true. It asks how people then fit in, and what a result is worth on its own when it may be useful whether or not anyone understood it.
+
+Files of the second pass have names that start with `v2-`. Judge them against the second-pass question and against the second-pass plan, `chunks/v2-00-plan.md`, which also sets out the claim-first structure the author asked for. A second-pass chunk that treats the faking of papers, or proof that an author understood a paper, as the central problem is answering the old question.
 
 ## Standing rules from the author
 

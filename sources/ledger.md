@@ -236,3 +236,114 @@ Checked 2026-12-02. Read in full. Used for how this write-up is built, and for o
 **[Skills]** Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner. "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents." arXiv:2609.00065, 2026. https://doi.org/10.48550/arXiv.2609.00065
 Checked 2026-12-02. Read: the arXiv record and abstract. Cited because the researcher model used three skills from this library (scientific writing, citation management, scientific visualization) while making the write-up.
 - "We present Scientific Agent Skills, an open library of 163 such procedures in 16 areas of practice".
+
+## Second pass: trusting a result
+
+Sources added on 3 December 2026 for the second pass of the loop. The entries above are as they were when the first write-up passed.
+
+**[Pollack]** Robert Pollack. "How to Believe a Machine-Checked Proof." BRICS Report Series RS-97-18, University of Aarhus, July 1997. https://www.brics.dk/RS/97/18/BRICS-RS-97-18.pdf
+Checked 2026-12-03. Read: section 1, the introduction with its outline of the approach and its related work. Sections 2 and 3 were not read. The report says that "A version of this paper appears in Sambin and Smith (editors) Twenty Five Years of Constructive Type Theory, Oxford University Press."
+- The two questions: "deciding whether the putative formal proof is really a derivation in the given formal system (a formal question)" and "deciding if what it proves really has the informal meaning claimed for it (an informal question)".
+- The first can be left to a machine, and to a small one: "This is a formal question; it can be answered by a machine." "Such a simple proof checking program is a formal object that is much smaller and easier to understand than almost any non-trivial formal proof". "rather than using personal intuition to believe a proof, you use personal intuition to believe a mechanism to check proofs."
+- The second cannot: "This is an informal question; it cannot be answered by a machine". "You must bridge this fundamental gap by using your own understanding". "This issue is sometimes overlooked in discussions of reliability of formal proof."
+- What a person then has to read: "only the outstanding assumptions, the formal statement of the theorem, and the definitions used hereditarily in stating the formal theorem must be read."
+
+**[Rudner]** Richard Rudner. "The Scientist Qua Scientist Makes Value Judgments." Philosophy of Science 20(1):1–6, January 1953. https://doi.org/10.1086/287231 (copy read: https://www.inters.org/files/scientist-qua-scientist.pdf)
+Checked 2026-12-03. Read in full. The argument has critics in philosophy of science, whose replies were not read. Only its core is used here.
+- "since no scientific hypothesis is ever completely verified, in accepting a hypothesis the scientist must make the decision that the evidence is sufficiently strong"
+- "How sure we need to be before we accept a hypothesis will depend on how serious a mistake would be."
+- His examples: a hypothesis that a toxic ingredient of a drug is not present in lethal quantity needs a high degree of confidence, and a hypothesis that a lot of machine-stamped belt buckles is not defective needs less.
+- On choosing problems, a view he reports from others and does not rest on: "in order to select, say among alternative problems, the scientist must make a value judgment".
+- What he asks for: "objectivity for science lies at least in becoming precise about what value judgments are being and might have been made in a given inquiry".
+
+**[Eypasch]** E. Eypasch, R. Lefering, C. K. Kum, H. Troidl. "Probability of adverse events that have not yet occurred: a statistical reminder." BMJ 311(7005):619–620, 1995. https://doi.org/10.1136/bmj.311.7005.619 (abstract read at https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/)
+Checked 2026-12-03. Read: the abstract. The article itself was not read.
+- For events "that have not yet occurred in a finite number of patients (n)": "upper limit of 95% confidence interval = maximum risk = 3/n (for n > 30)".
+
+**[Kim-errors]** Elliot Kim, Avi Garg, Kenny Peng, Nikhil Garg. "Correlated Errors in Large Language Models." arXiv:2506.07962, 9 June 2025. https://arxiv.org/abs/2506.07962. The arXiv record says "Accepted to ICML 2025".
+Checked 2026-12-03. Read: the arXiv abstract. The paper itself was not read.
+- "We conduct a large-scale empirical evaluation on over 350 LLMs overall, using two popular leaderboards and a resume-screening task."
+- "on one leaderboard dataset, models agree 60% of the time when both models err".
+- "larger and more accurate models have highly correlated errors, even with distinct architectures and providers".
+
+**[ICMJE]** International Committee of Medical Journal Editors. "Defining the Role of Authors and Contributors." Section II.A of the Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals. https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html
+Checked 2026-12-03. Read: the page in full, as served that day.
+- "Authorship also implies responsibility and accountability for published work."
+- The fourth criterion for authorship: "Agreement to be accountable for all aspects of the work in ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved."
+- On AI: "Chatbots (such as ChatGPT) should not be listed as authors because they cannot be responsible for the accuracy, integrity, and originality of the work, and these responsibilities are required for authorship". "Therefore, humans are responsible for any submitted material that included the use of AI-assisted technologies."
+
+**[MIT-license]** Open Source Initiative. "The MIT License." https://opensource.org/license/mit
+Checked 2026-12-03. Read: the license text.
+- The software is provided "WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED".
+- "IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY".
+
+## Second pass: people beside a reliable machine
+
+**[Bainbridge]** Lisanne Bainbridge. "Ironies of Automation." Automatica 19(6):775–779, 1983. https://doi.org/10.1016/0005-1098(83)90046-8 (copy read: https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf)
+Checked 2026-12-03. Read in full. The paper is about operators of automated industrial plant, with examples from flight decks. It reviews studies and gives no new data.
+- What is left to the person: "the designer who tries to eliminate the operator still leaves the operator to do the tasks which the designer cannot think how to automate".
+- Skill without practice: "physical skills deteriorate when they are not used". "efficient retrieval of knowledge from long-term memory depends on frequency of use".
+- The next generation: "There is some concern that the present generation of automated systems, which are monitored by former manual operators, are riding on their skills, which later generations of operators cannot be expected to have."
+- Checking a machine that is better than you: "the automatic control system has been put in because it can do the job better than the operator, but yet the operator is being asked to monitor that it is working effectively". "One can therefore only expect the operator to monitor the computer's decisions at some meta-level".
+- Standing and pay: "The level of skill that a worker has is also a major aspect of his status, both within and outside the working community." The paper speaks of "incongruous pay differentials, when the deskilled workers insist on a high pay level as the remaining symbol of a status which is no longer justified by the job content".
+- Why people stay: "There will always be a substantial human involvement with automated systems, because criteria other than efficiency are involved", for example "because the public will not accept high-risk systems with no human component".
+- Training: "it is the most successful automated systems, with rare need for manual intervention, which may need the greatest investment in human operator training".
+
+**[Budzyn]** K. Budzyń, M. Romańczyk and 19 others, the last of them Y. Mori. "Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study." Lancet Gastroenterology & Hepatology 10(10):896–903, October 2025. https://doi.org/10.1016/S2468-1253(25)00133-5
+Checked 2026-12-03. Read: the PubMed abstract (PMID 40816301). The paper itself was not read. PubMed lists an erratum (Lancet Gastroenterol Hepatol 10(11):e12), which was not read.
+- Design: "We conducted a retrospective, observational study at four endoscopy centres in Poland". "We assessed how endoscopists who regularly used AI performed colonoscopy when AI was not in use."
+- Result: in colonoscopies done without AI, the adenoma detection rate was 28.4% (226 of 795) in the three months before the centres began to use AI and 22.4% (145 of 648) in the three months after.
+- The authors' reading: "Continuous exposure to AI might reduce the ADR of standard non-AI assisted colonoscopy, suggesting a negative effect on endoscopist behaviour."
+
+**[Shin]** Minkyu Shin, Jin Kim, Bas van Opheusden, Thomas L. Griffiths. "Superhuman artificial intelligence can improve human decision-making by increasing novelty." Proceedings of the National Academy of Sciences 120(12):e2214840120, 2023. https://doi.org/10.1073/pnas.2214840120
+Checked 2026-12-03. Read: the PubMed abstract (PMID 36913582). The paper itself was not read.
+- "analyzing more than 5.8 million move decisions made by professional Go players over the past 71 y (1950 to 2021)".
+- "We find that humans began to make significantly better decisions following the advent of superhuman AI."
+- "novel decisions (i.e., previously unobserved moves) occurred more frequently and became associated with higher decision quality after the advent of superhuman AI".
+
+**[CFR-121]** Code of Federal Regulations, title 14, part 121, sections 121.1 and 121.441, as in force on 1 January 2026. https://www.ecfr.gov/current/title-14/section-121.441
+Checked 2026-12-03. Read: the two sections, from the eCFR's public interface.
+- Whom part 121 covers (§ 121.1): "The domestic, flag, and supplemental operations of each person who holds or is required to hold an Air Carrier Certificate or Operating Certificate".
+- The rule (§ 121.441): "No certificate holder may use any person nor may any person serve as a required pilot flight crewmember unless that person has satisfactorily completed either a proficiency check, or an approved FFS course of training". For a pilot in command: "A proficiency check within the preceding 12 calendar months in the aircraft type in which the person is to serve".
+- Who gives it: "It must be given by the Administrator or a check pilot."
+
+**[Si-2024]** Chenglei Si, Diyi Yang, Tatsunori Hashimoto. "Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers." arXiv:2409.04109, 6 September 2024. https://arxiv.org/abs/2409.04109
+Checked 2026-12-03. Read: the arXiv abstract. The paper itself was not read.
+- "we find LLM-generated ideas are judged as more novel (p < 0.05) than human expert ideas while being judged slightly weaker on feasibility".
+
+**[Si-2025]** Chenglei Si, Tatsunori Hashimoto, Diyi Yang. "The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas." arXiv:2506.20803, 25 June 2025. https://arxiv.org/abs/2506.20803
+Checked 2026-12-03. Read: the arXiv abstract. The paper itself was not read.
+- "recruiting 43 expert researchers to execute randomly-assigned ideas, either written by experts or generated by an LLM. Each expert spent over 100 hours implementing the idea and wrote a 4-page short paper to document the experiments."
+- "the scores of the LLM-generated ideas decrease significantly more than expert-written ideas on all evaluation metrics (novelty, excitement, effectiveness, and overall; p < 0.05), closing the gap between LLM and human ideas observed at the ideation stage".
+- "for many metrics there is a flip in rankings where human ideas score higher than LLM ideas".
+
+## Second pass: who pays
+
+**[NCSES-RD]** National Center for Science and Engineering Statistics. "Long-Term Trends Show Decline in Federally Funded R&D as a Share of GDP while Business-Funded R&D Share Increases." NSF 25-334, 24 April 2025. https://ncses.nsf.gov/pubs/nsf25334
+Checked 2026-12-03. Read in full: one chart with its data table and one paragraph. The table, the ratio of U.S. R&D to GDP by source of funds for each year from 1953 to 2023, is saved as `analysis/data/ncses_rd_gdp_by_source.csv`.
+- "The ratio of U.S. research and development (R&D) to gross domestic product (GDP) reached 3.43% in 2022."
+- "As a percentage of GDP, federally funded R&D peaked in 1964. At that time, federal R&D funding accounted for 1.86% of GDP and 67% of all domestic R&D. By 2022, federally funded R&D was 0.63% of GDP and 18% of domestic R&D."
+- "The ratio of business-funded R&D to GDP was 1.70% in 2012 and 2.59% in 2022."
+- From the table: the total was 2.79% in 1964 and 3.39% in 2023. Its lowest value after 1957 was 2.07%, in 1978. The note to the table says that "Some data for 2022 are preliminary and may be revised later. The data for 2023 include estimates and are likely to later be revised."
+
+**[Bloom]** Nicholas Bloom, Charles I. Jones, John Van Reenen, Michael Webb. "Are Ideas Getting Harder to Find?" American Economic Review 110(4):1104–1144, 2020. https://doi.org/10.1257/aer.20180338 (copy read: https://web.stanford.edu/~chadj/IdeaPF.pdf)
+Checked 2026-12-03. Read: the abstract, the introduction, the aggregate evidence with Figures 1 and 2, and the conclusion. The case studies and the models were not checked.
+- "research effort is rising substantially while research productivity is declining sharply".
+- For the U.S. economy as a whole: "Since the 1930s, research effort has risen by a factor of 23". "Research productivity has fallen by an even larger amount, by a factor of 41".
+- How effort is measured: "we deflate this input by a measure of the average annual earnings for men with four or more years of college".
+- "the United States must double the amount of research effort every 13 years to offset the increased difficulty of finding new ideas".
+
+**[Bessen]** James Bessen. "AI and Jobs: the role of demand." NBER Working Paper 24235, January 2018. https://www.nber.org/papers/w24235
+Checked 2026-12-03. Read: the abstract on the NBER page. The paper itself was not read.
+- "In manufacturing, technology has sharply reduced jobs in recent decades. But before that, for over a century, employment grew, even in industries experiencing rapid technological change. What changed? Demand was highly elastic at first and then became inelastic."
+- "This paper presents a simple model of demand that accurately predicts the rise and fall of employment in the textile, steel and automotive industries."
+
+**[Agrawal]** Ajay K. Agrawal, Joshua S. Gans, Avi Goldfarb. "Prediction, Judgment and Complexity: A Theory of Decision Making and Artificial Intelligence." NBER Working Paper 24243, January 2018. https://www.nber.org/papers/w24243
+Checked 2026-12-03. Read: the abstract on the NBER page. The paper itself was not read.
+- "We interpret recent developments in the field of artificial intelligence (AI) as improvements in prediction technology."
+- Judgment, in their sense, is "this process of determining the payoffs". "Prediction and judgment are complements as long as judgment is not too difficult."
+
+**[Cohen-Levinthal]** Wesley M. Cohen, Daniel A. Levinthal. "Absorptive Capacity: A New Perspective on Learning and Innovation." Administrative Science Quarterly 35(1), from page 128, March 1990. https://doi.org/10.2307/2393553
+Checked 2026-12-03. Read: the abstract, as recorded by OpenAlex (https://api.openalex.org/works/https://doi.org/10.2307/2393553). The article itself was not read, and the journal's own page was not reached. Crossref gives the first page only.
+- "the ability of a firm to recognize the value of new, external information, assimilate it, and apply it to commercial ends is critical to its innovative capabilities".
+- "We label this capability a firm's absorptive capacity and suggest that it is largely a function of the firm's level of prior related knowledge."

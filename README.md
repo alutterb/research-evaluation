@@ -7,7 +7,13 @@ An auto research loop on one question:
 The starting point is the white paper "Erosion of Academic Prestige", copied as text in `input/white-paper.md`.
 It argues that AI-generated manuscripts no longer show that a person understood the work, and that human understanding and vision are what remain. It asks which new kinds of research AI makes possible.
 
-The write-up is `paper.md`.
+## Two passes
+
+The loop has run twice.
+
+The first pass produced `paper.md`, which passed review on 3 December 2026. Its central problem was that a paper no longer shows that its author understood the work.
+
+The author then redirected the loop (`input/author-direction-2026-12-03.md`). Faking is not necessarily the issue. Grant that, with proper guardrails in place, a model's results can be taken as true. Then ask how people fit in, and what a result is worth on its own when it may be useful whether or not anyone understood it. The second pass takes up both questions, with the claims stated first. Its files have names that start with `v2-`. Nothing from the first pass was changed or removed.
 
 ## How the loop works
 
@@ -23,15 +29,16 @@ The write-up is `paper.md`.
 
 | Path | What it holds |
 |---|---|
-| `paper.md` | The whole write-up in one file. |
-| `chunks/` | The write-up, one section per file, each as it passed review. `00-plan.md` is the plan. |
-| `reviews/` | Every review, including the rounds that did not pass. `<chunk>-round<k>.md` is the reviewer's raw output and ends with its `SCORE:` line. It is written once and never edited. `<chunk>-round<k>-lake-build.txt` is the Lean build log for that round. |
+| `paper.md` | The first write-up in one file. |
+| `input/` | What the author supplied: the white paper, and the direction that started the second pass. |
+| `chunks/` | The write-up, one section per file, each as it passed review. `00-plan.md` is the plan of the first pass and `v2-00-plan.md` the plan of the second. |
+| `reviews/` | Every review, including the rounds that did not pass. `<chunk>-round<k>.md` is the reviewer's raw output and ends with its `SCORE:` line. It is written once and never edited. `<chunk>-round<k>-lake-build.txt` is the Lean build log for that round. `branch-review-2026-12-03.md` is a record of one automated review of the whole branch. |
 | `responses/` | What the researcher changed after a review that did not pass, and what it declined to change. After a review that passed, a note on any qualification it left and where that is dealt with. |
 | `sources/ledger.md` | Every source cited, with its link and the exact words the write-up relies on. |
 | `lean/` | The math, as a Lean 4 project. `lean/Audit.lean` fails the build if a proof is unfinished or an axiom was added. |
 | `analysis/` | The notebook that computes the numbers and draws the figures (`figures.ipynb`, saved with its outputs), the data it reads and the figures it writes. |
 | `loop/` | The reviewer's instructions (`reviewer-prompt.md`), its read-only tool setup (`reviewer-opencode.json`), the script that runs one review (`review.sh`), a helper it uses to print the notebook as text (`notebook_text.py`) and the script that checks the ledger's quotations (`check_quotes.py`). Also the two scripts that build `paper.md`: `assemble.py` puts the sections in order, and `paper_edits.py` holds every change of wording made after that. |
-| `milestones.json` | One entry for each section that has passed, and one for the whole write-up. |
+| `milestones.json` | One entry for each section that has passed, one for each whole write-up, and one for the author's redirect. |
 
 ## Checking it yourself
 
