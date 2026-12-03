@@ -54,5 +54,13 @@
     "chunk": "chunks/06-funders.md",
     "review": "reviews/06-funders-round3.md",
     "rounds": 3
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Where it could be wrong",
+    "summary": "The strongest objections are that AI may take over the checking and choosing as well, and that employers may come to pay less for people who know things; the section says what it can and cannot answer to each. It lists five measurements that would settle the open points and places three dated forecasts of its own, to be scored later.",
+    "chunk": "chunks/07-limits.md",
+    "review": "reviews/07-limits-round2.md",
+    "rounds": 2
   }
 ]
