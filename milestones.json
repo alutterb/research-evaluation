@@ -62,5 +62,13 @@
     "chunk": "chunks/07-limits.md",
     "review": "reviews/07-limits-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The opening and the close",
+    "summary": "The abstract, introduction and conclusion put the answer in one line: AI made results cheap and left human understanding expensive, so judge and pay for what is still expensive. They set the write-up's answers beside the white paper's four questions and say plainly what has not been measured.",
+    "chunk": "chunks/08-frame.md",
+    "review": "reviews/08-frame-round1.md",
+    "rounds": 1
   }
 ]
