@@ -38,5 +38,13 @@
     "chunk": "chunks/04-system.md",
     "review": "reviews/04-system-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "How to work",
+    "summary": "Seven working habits follow from the earlier sections, such as letting the AI do the producing and saying so, signing only what you could be examined on, and placing dated bets on what you expect. Studies of AI at work suggest it narrows the gap between experts and novices on settled tasks, and whether experts pull ahead on new problems is still a guess.",
+    "chunk": "chunks/05-conduct.md",
+    "review": "reviews/05-conduct-round2.md",
+    "rounds": 2
   }
 ]
