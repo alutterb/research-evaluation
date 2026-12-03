@@ -86,5 +86,13 @@
     "chunk": "input/author-direction-2026-12-03.md",
     "review": "reviews/paper-round1.md",
     "rounds": 0
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: the plan",
+    "summary": "The plan for the second pass keeps two accounts: a result is valued by its checks and its uses, with no person required, and a person is credited for the question they asked, the results they signed for and what they did with them. It also writes down two predictions before any of the new sections exists.",
+    "chunk": "chunks/v2-00-plan.md",
+    "review": "reviews/v2-00-plan-round2.md",
+    "rounds": 2
   }
 ]
