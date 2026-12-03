@@ -94,5 +94,13 @@
     "chunk": "chunks/v2-00-plan.md",
     "review": "reviews/v2-00-plan-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: what trust costs",
+    "summary": "To trust a machine-made result is to know how often results that passed the same checks turn out wrong, and that number has to be earned: it takes about 300 independently checked results with no error to rule out 1 wrong in 100. A person's own check on top is worth its cost only when a mistake would be very expensive, and someone who would catch nothing adds no safety by signing.",
+    "chunk": "chunks/v2-01-trust.md",
+    "review": "reviews/v2-01-trust-round2.md",
+    "rounds": 2
   }
 ]
