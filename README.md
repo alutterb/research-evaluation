@@ -31,7 +31,7 @@ The write-up is `paper.md`.
 | `lean/` | The math, as a Lean 4 project. `lean/Audit.lean` fails the build if a proof is unfinished or an axiom was added. |
 | `analysis/` | The notebook that computes the numbers and draws the figures (`figures.ipynb`, saved with its outputs), the data it reads and the figures it writes. |
 | `loop/` | The reviewer's instructions (`reviewer-prompt.md`), its read-only tool setup (`reviewer-opencode.json`), the script that runs one review (`review.sh`), a helper it uses to print the notebook as text (`notebook_text.py`) and the script that checks the ledger's quotations (`check_quotes.py`). Also the two scripts that build `paper.md`: `assemble.py` puts the sections in order, and `paper_edits.py` holds every change of wording made after that. |
-| `milestones.json` | One entry for each chunk that has passed. |
+| `milestones.json` | One entry for each section that has passed, and one for the whole write-up. |
 
 ## Checking it yourself
 

@@ -70,5 +70,13 @@
     "chunk": "chunks/08-frame.md",
     "review": "reviews/08-frame-round1.md",
     "rounds": 1
+  },
+  {
+    "date": "2026-12-03",
+    "title": "The full write-up",
+    "summary": "The whole argument in one piece: AI made results cheap and left human understanding expensive, so research should be judged and paid for by three records, a checked claim, an examined person and a scored bet. It says what each record costs to fake, who has a reason to pay for them, and which measurements would show the idea is wrong.",
+    "chunk": "paper.md",
+    "review": "reviews/paper-round1.md",
+    "rounds": 1
   }
 ]
