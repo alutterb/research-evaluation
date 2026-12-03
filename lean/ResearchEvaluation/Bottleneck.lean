@@ -43,6 +43,11 @@ theorem speedup_lt_cap {f s : ℝ} (hf : 0 < f) (hf1 : f < 1) (hs : 0 < s) :
   have hrest : 0 < (1 - f) / s := div_pos (by linarith) hs
   exact one_div_lt_one_div_of_lt hf (by linarith)
 
+/-- **The lever.** The smaller the human-speed share, the higher the cap. Work that makes results
+quicker for a person to check and to understand lowers `f`, and so raises the cap `1 / f`. -/
+theorem lower_share_higher_cap {f₁ f₂ : ℝ} (hf₁ : 0 < f₁) (hf : f₁ < f₂) : 1 / f₂ < 1 / f₁ :=
+  one_div_lt_one_div_of_lt hf₁ hf
+
 /-- The cap is approached: as the producing gets faster without bound, the speedup tends to
 `1 / f`. -/
 theorem speedup_tendsto_cap {f : ℝ} (hf : 0 < f) :

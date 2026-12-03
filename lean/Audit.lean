@@ -51,6 +51,8 @@ open ResearchEvaluation
 
 -- A credential is worth what it costs to fake.
 #print axioms credibility_antitone
+#print axioms value_without_imitators
+#print axioms more_prize_more_imitators
 #print axioms imitation_pays_below
 #print axioms imitation_loses_above
 #print axioms value_eq_fake_cost
@@ -59,9 +61,11 @@ open ResearchEvaluation
 #print axioms exam_credential_value
 #print axioms exam_attempt_gains_nothing
 #print axioms learning_beats_guessing
+#print axioms protected_prize_grows
 
 -- Human attention sets the pace.
 #print axioms speedup_lt_cap
+#print axioms lower_share_higher_cap
 #print axioms speedup_tendsto_cap
 #print axioms speedup_both_lt_cap
 #print axioms humanShare_strictMono

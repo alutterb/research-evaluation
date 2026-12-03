@@ -36,6 +36,18 @@ theorem credibility_antitone {h l₁ l₂ : ℝ} (hh : 0 < h) (hl₁ : 0 ≤ l�
   unfold credibility
   exact div_le_div_of_nonneg_left hh.le (by linarith) (by linarith)
 
+/-- With no imitators the credential is worth the whole prize. -/
+theorem value_without_imitators {V h : ℝ} (hh : 0 < h) : credentialValue V h 0 = V := by
+  unfold credentialValue credibility
+  rw [add_zero, div_self hh.ne', one_mul]
+
+/-- A bigger prize brings in more imitators before entry stops. -/
+theorem more_prize_more_imitators {V₁ V₂ c h : ℝ} (hh : 0 < h) (hc : 0 < c) (hV : V₁ < V₂) :
+    breakEvenImitators V₁ c h < breakEvenImitators V₂ c h := by
+  unfold breakEvenImitators
+  have hnum : h * (V₁ - c) < h * (V₂ - c) := mul_lt_mul_of_pos_left (by linarith) hh
+  exact div_lt_div_of_pos_right hnum hc
+
 /-- While there are fewer imitators than the break-even number, the credential is worth more than
 it costs to fake, so faking pays and more imitators enter. -/
 theorem imitation_pays_below {V c h l : ℝ} (hh : 0 < h) (hc : 0 < c) (hl : 0 ≤ l)
@@ -114,5 +126,14 @@ theorem learning_beats_guessing {W L a β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1
     linarith [mul_comm β W]
   have ha : β * (a / β) = a := by field_simp
   nlinarith [mul_nonneg (sub_nonneg.mpr hβ1) (sub_nonneg.mpr hW)]
+
+/-- **More questions protect a bigger prize.** In the simplest case an unprepared person must get
+every question right and gets each one right with probability `p`, so `k` questions are passed
+with probability `p ^ k`. Each added question multiplies the prize the exam can protect, `a / β`,
+by `1 / p`. -/
+theorem protected_prize_grows {a p : ℝ} (hp : 0 < p) (k : ℕ) :
+    a / p ^ (k + 1) = a / p ^ k * (1 / p) := by
+  rw [pow_succ]
+  field_simp
 
 end ResearchEvaluation

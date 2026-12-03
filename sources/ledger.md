@@ -16,6 +16,10 @@ Checked 2026-12-02. Read: abstract, sections 1 to 7 (main text), appendix headin
 - The construct: "capacity to verify, which we define as the knowledge and reasoning required to critically assess the contents underlying one's contributions to a manuscript."
 - The limit of the construct: "This capacity is a necessary prerequisite for verification, although demonstrating it does not establish that verification occurred or that the work is correct." Also: "A knowledgeable author can still fabricate evidence."
 - Design: "31 researchers each to complete a one-hour in-person session. In a counterbalanced within-subjects design, participants answered questions about one of their own papers and an unfamiliar paper selected by the research team." "Each assessment comprised eight questions, with two from each family, and a 15-minute response period." The unfamiliar paper was emailed to participants one day before the session.
+- How the exam is made and graded: "The system parses the manuscript and generates questions and corresponding grading rubrics"; "the responses of the examinee are graded against the corresponding rubrics to produce scores." "These three families use free-response formats. Planted-error detection uses a multiple-choice format".
+- Conditions: "a 15-minute hard time limit per paper"; "Participants are not told the exact purpose of the system beforehand." "In realistic deployments a greCAPTCHA should involve more questions with a longer time limit to reduce variance."
+- Its own caution on reading a score: "An expert non-author may answer correctly, while a contributing author may struggle with questions that are outside their role. As such, an unsuccessful response does not by itself establish a lack of capacity to verify and should not be used categorically for determining a violation of submission policy."
+- On preparing without having done the work: "A total of 12 participants noted that it would be challenging to prepare for a greCAPTCHA if they had not written the paper." The authors also write that "greCAPTCHA could encourage authors to study their work more carefully".
 - Sample: "Most participants were PhD students, followed by postdoctoral researchers (or equivalent industry positions), and the majority of our participants had fewer than 10 public manuscripts."
 - Result: "The mean score on participants' own papers was 49.7, and the mean score on unfamiliar papers was 27.2." "For this data the AUC turns out to be 0.90". "the AUC of the planted-error question family (the only multiple-choice family) is very low at 0.595"; "the AUC increases to 0.934 when excluding this question family".
 - Error rate: "can separate participants who have the capacity to verify from those who do not with a best false-positive rate of around 20%." In the paper a false positive is an author misclassified as a non-author.
@@ -32,9 +36,14 @@ Checked 2026-12-02. Read in full.
 - "AI can now do a lot of the methodological work on its own, so a single paper no longer has as much value."
 - On theory papers: "Along with a formalization in Lean (or another similar language), provide ways for readers to understand the result much more easily."
 - On the cost of manual interviews: "this required 25-30 hours of effort for 10 papers, which is not scalable."
+- The vision statement: "A one to two sentence response for each author will suffice." "We will not be very strict about enforcing whether a submission perfectly aligns with their vision".
+- The interviews: "We will first conduct a triage: some papers will go straight to full review, some will be desk-rejected, and for the rest, authors will be asked to take the evaluation." "Authors will be asked to record their video when taking the assessment."
+- What the journal asks of people: "This is not to discredit fully auto research, which can be submitted to various other venues, but TMLR currently still asks for a human component of at least understanding the submission."
 
 **[TMLR-interviews]** Nihar B. Shah. "Asking Authors About Their Own Papers." TMLR Blog, 16 September 2026. https://blog.tmlr.org/2026/asking-authors-about-their-own-papers/
 Checked 2026-12-02. Read in full.
+- Who: "I am one of the Editors-in-Chief of the Transactions on Machine Learning Research (TMLR)." "I was on my rotation as one of the Editors-in-Chief in the period of August 14 to 28, 2026, and conducted the following exercise in that period."
+- "All reviewers, Action Editors and Editors-in-Chief for TMLR are unpaid volunteers."
 - Sample: "authors of 10 paper submissions to TMLR, originally slated for desk rejection". "I informally sampled 10 papers from those slated for desk rejection."
 - Outcome: "Authors of one paper withdrew their submission. Authors of one paper said they were unavailable due to other commitments. Authors of one paper scheduled a meeting but did not show up. Authors of three papers were unable to answer basic questions about the paper. Authors of three papers answered questions about high-level ideas in the paper but had difficulty when asked further questions on technical details. Authors of one paper answered all of my questions (although I identified a major flaw in that paper)."
 - "The fraction of desk rejected papers at TMLR used to be about 6% in 2023 but is now at about 53%."
@@ -122,6 +131,26 @@ Downloaded 2026-12-02; the copy used is `analysis/data/arxiv_monthly_submissions
 Checked 2026-12-02. Read: the date line and the opening paragraphs. Used only for the release date.
 - The page is dated "November 30, 2022" and says: "We are excited to introduce ChatGPT to get users' feedback and learn about its strengths and weaknesses."
 
+**[Brynjolfsson]** Erik Brynjolfsson, Danielle Li, Lindsey Raymond. "Generative AI at Work." Quarterly Journal of Economics 140(2):889–942, 2025. https://doi.org/10.1093/qje/qjae044 (preprint: https://arxiv.org/abs/2304.11771)
+Checked 2026-12-02. Read: the abstract on arXiv, which also gives the journal reference.
+- "We study the staggered introduction of a generative AI-based conversational assistant using data from 5,172 customer support agents. Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average, with substantial heterogeneity across workers. Less experienced and lower-skilled workers improve both the speed and quality of their output while the most experienced and highest-skilled workers see small gains in speed and small declines in quality."
+
+**[Noy-Zhang]** Shakked Noy, Whitney Zhang. "Experimental evidence on the productivity effects of generative artificial intelligence." Science 381(6654):187–192, 2023. https://doi.org/10.1126/science.adh2586
+Checked 2026-12-02. Read: the abstract, as deposited with Crossref.
+- "we assigned occupation-specific, incentivized writing tasks to 453 college-educated professionals and randomly exposed half of them to ChatGPT. Our results show that ChatGPT substantially raised productivity: The average time taken decreased by 40% and output quality rose by 18%. Inequality between workers decreased".
+
+**[DellAcqua]** Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz-Assaf, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani. "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality." Harvard Business School Working Paper 24-013, September 2023. https://www.hbs.edu/faculty/Pages/item.aspx?num=64700
+Checked 2026-12-02. Read: the abstract on the school's page, which lists the paper as forthcoming in Organization Science.
+- "The preregistered experiment involved 758 knowledge workers." "For each one of a set of 18 realistic knowledge tasks within the frontier of AI capabilities ranging from creative to analytical tasks, subjects using AI outperformed those not using AI, completing 12.2% more tasks and completing them 25.1% more quickly on average while also delivering solutions of significantly improved quality. However, for a complex managerial task selected to be outside the frontier, subjects using AI were 19% less likely to produce correct solutions compared with those without AI".
+
+## Forecasts
+
+**[Dreber]** Anna Dreber, Thomas Pfeiffer, Johan Almenberg, Siri Isaksson, Brad Wilson, Yiling Chen, Brian A. Nosek, Magnus Johannesson. "Using prediction markets to estimate the reproducibility of scientific research." Proceedings of the National Academy of Sciences 112(50):15343–15347, 2015. https://doi.org/10.1073/pnas.1516179112
+Checked 2026-12-02. Read: the full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC4687569/ up to the discussion.
+- What was done: "prediction markets set up to quantify the reproducibility of 44 studies published in prominent psychology journals and replicated in the Reproducibility Project: Psychology." "In the prediction markets, participants traded contracts that pay $1 if the study is replicated and $0 otherwise."
+- Result: "The prediction market predicts 29 out of 41 replications correctly, yielding better predictions than a survey carried out before the trading started." "A simple average of the survey correctly predicts 58% of outcomes (23 of 40".
+- Scale: "the number of active traders per market ranged from 18 to 40 (mean, 26.7)."
+
 ## Funding
 
 **[HERD]** National Center for Science and Engineering Statistics. "Universities Report 8.1% Growth in R&D Expenditures in FY 2024, Reaching Over $117 Billion." NSF 26-305. https://ncses.nsf.gov/pubs/nsf26305
@@ -144,6 +173,12 @@ Checked 2026-12-02. Read in full, in the reprint in IEEE Solid-State Circuits So
 - "Overhead alone would then place an upper limit on throughput of five to seven times the sequential processing rate, even if the housekeeping were done in a separate processor."
 - Note: the reprint's editors write that the paper "has no equations and only a single figure." The formula 1 / (f + (1 − f) / s) is the later textbook form of his argument. It is stated and proved in `lean/ResearchEvaluation/Bottleneck.lean`.
 
+**[Aghion-Jones-Jones]** Philippe Aghion, Benjamin F. Jones, Charles I. Jones. "Artificial Intelligence and Economic Growth." Chapter 9 of The Economics of Artificial Intelligence: An Agenda, University of Chicago Press, 2019, pp. 237–290. https://doi.org/10.7208/chicago/9780226613475.003.0009 (copy read: https://web.stanford.edu/~chadj/AJJ-AIandGrowth.pdf)
+Checked 2026-12-02. Read: the introduction, the passage "Baumol Tasks and Natural Laws" and the conclusion. The models in between were not checked.
+- "Baumol (1967) observed that sectors with rapid productivity growth, such as agriculture and even manufacturing today, often see their share of gross domestic product (GDP) decline while those sectors with relatively slow productivity growth—perhaps including many services—experience increases. As a consequence, economic growth may be constrained not by what we do well but rather by what is essential and yet hard to improve."
+- "The labor share remains substantial because of Baumol's insight: growth is determined not by what we are good at but rather by what is essential and yet hard to improve."
+- "even if many tasks are automated, growth may remain limited due to areas that remain essential yet are hard to improve."
+
 ## How to write the paper
 
 **[Carlini]** Nicholas Carlini. "How to win a best paper award (or, an opinionated take on how to do important research that matters)." 9 March 2026. https://nicholas.carlini.com/writing/2026/how-to-win-a-best-paper-award.html
@@ -153,3 +188,9 @@ Checked 2026-12-02. Read in full. Used for how this write-up is built, and for o
 - "the purpose of a conclusion is to provide a moment of reflection."
 - "If your paper is important, the answer to "so what?" should be more than "our method makes the number go up by 2%"."
 - "something I frequently do when deciding if a paper is worth writing is write my best-case conclusion before even performing the research."
+
+## Tools
+
+**[Skills]** Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, Aubrey M. Brueckner. "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents." arXiv:2609.00065, 2026. https://doi.org/10.48550/arXiv.2609.00065
+Checked 2026-12-02. Read: the arXiv record and abstract. Cited because the researcher model used three skills from this library (scientific writing, citation management, scientific visualization) while making the write-up.
+- "We present Scientific Agent Skills, an open library of 163 such procedures in 16 areas of practice".
