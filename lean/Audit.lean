@@ -110,6 +110,7 @@ open ResearchEvaluation
 #print axioms errorAfterCheck_mono_miss
 #print axioms errorAfterCheck_no_miss
 #print axioms miss_rate_needed_iff
+#print axioms same_share_from_different_checks
 #print axioms second_check_helps_iff
 #print axioms second_check_copy
 #print axioms fewer_shared_misses_lower_error
@@ -119,6 +120,7 @@ open ResearchEvaluation
 #print axioms too_few_audits
 #print axioms signature_pays_iff
 #print axioms signature_line_rises
+#print axioms signature_line_rises_with_cost
 #print axioms signature_never_pays_without_errors
 #print axioms signature_without_checking_never_pays
 

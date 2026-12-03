@@ -76,6 +76,15 @@ theorem miss_rate_needed_iff {e m r δ : ℝ} (he : 0 ≤ e) (he1 : e < 1) (hm :
   rw [errorAfterCheck, div_le_iff₀ hD]
   constructor <;> intro h <;> nlinarith [h]
 
+/-- **The same share from different checks.** A check that passes everything, on a producer that
+is wrong 1 time in 100, leaves 1 passed result in 100 wrong. So does a check that misses only a
+tenth of the wrong results, on a producer that is wrong 10 times in 109. Counting the wrong
+results among those that passed therefore measures the share of passed results that are wrong,
+and does not measure the miss rate of the check. -/
+theorem same_share_from_different_checks :
+    errorAfterCheck (1 / 100) 1 1 = 1 / 100 ∧ errorAfterCheck (10 / 109) (1 / 10) 1 = 1 / 100 := by
+  constructor <;> norm_num [errorAfterCheck]
+
 /-- **A second check.** A second check is run on what passed the first. It passes a wrong result
 that the first check missed with chance `m₂`, and a right result that the first check passed with
 chance `r₂`. A wrong result then passes both with chance `m₁ * m₂`, and a right one with chance
@@ -216,6 +225,15 @@ results (`p' < p`), the cost of a mistake at which a person's check starts to pa
 theorem signature_line_rises {p p' k s : ℝ} (hp' : 0 < p') (hpp : p' < p) (hk : 0 < k)
     (hs : 0 < s) : s / (p * k) < s / (p' * k) :=
   div_lt_div_of_pos_left hs (mul_pos hp' hk) (mul_lt_mul_of_pos_right hpp hk)
+
+/-- **A dearer check, a higher line.** Anything that adds to the cost of the person's check, such
+as the value of the right results it wrongly turns away, raises the cost of a mistake at which the
+check starts to pay. -/
+theorem signature_line_rises_with_cost {p k s f : ℝ} (hp : 0 < p) (hk : 0 < k) (hf : 0 < f) :
+    s / (p * k) < (s + f) / (p * k) := by
+  have h : 0 < p * k := mul_pos hp hk
+  gcongr
+  linarith
 
 /-- **Nothing left to catch.** If no passed result is wrong, a person's check that costs anything
 never pays, whatever a mistake would cost. -/
