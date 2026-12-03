@@ -16,7 +16,8 @@ Checked 2026-12-02. Read: abstract, sections 1 to 7 (main text), appendix headin
 - The construct: "capacity to verify, which we define as the knowledge and reasoning required to critically assess the contents underlying one's contributions to a manuscript."
 - The limit of the construct: "This capacity is a necessary prerequisite for verification, although demonstrating it does not establish that verification occurred or that the work is correct." Also: "A knowledgeable author can still fabricate evidence."
 - Design: "31 researchers each to complete a one-hour in-person session. In a counterbalanced within-subjects design, participants answered questions about one of their own papers and an unfamiliar paper selected by the research team." "Each assessment comprised eight questions, with two from each family, and a 15-minute response period." The unfamiliar paper was emailed to participants one day before the session.
-- How the exam is made and graded: "The system parses the manuscript and generates questions and corresponding grading rubrics"; "the responses of the examinee are graded against the corresponding rubrics to produce scores." "These three families use free-response formats. Planted-error detection uses a multiple-choice format".
+- The four kinds of question: "Unstated-rationale questions ask examinees to explain choices underlying the manuscript. Background-knowledge questions probe concepts needed to understand the work, while failure-mode questions ask examinees to reason about methodological limitations and circumstances in which an approach may fail. These three families use free-response formats. Planted-error detection uses a multiple-choice format, providing a structured task in which examinees identify the correct option among multiple incorrect options related to the manuscript."
+- How the exam is made and graded: "The system parses the manuscript and generates questions and corresponding grading rubrics"; "the responses of the examinee are graded against the corresponding rubrics to produce scores."
 - Conditions: "a 15-minute hard time limit per paper"; "Participants are not told the exact purpose of the system beforehand." "In realistic deployments a greCAPTCHA should involve more questions with a longer time limit to reduce variance."
 - Its own caution on reading a score: "An expert non-author may answer correctly, while a contributing author may struggle with questions that are outside their role. As such, an unsuccessful response does not by itself establish a lack of capacity to verify and should not be used categorically for determining a violation of submission policy."
 - On preparing without having done the work: "A total of 12 participants noted that it would be challenging to prepare for a greCAPTCHA if they had not written the paper." The authors also write that "greCAPTCHA could encourage authors to study their work more carefully".
@@ -121,6 +122,11 @@ Checked 2026-12-02. Read: the arXiv abstract and the authors' summary post in fu
 - From the summary post: "the LLM only agreed with the actual editorial outcome, acceptance, for 4% of the manuscripts." "The four models reached the same decision for only 21 of the 200 manuscripts".
 - From the summary post, reported there without a link checked by us: "It now takes an average of 4.5 invitations to obtain one review, compared with 2.3 in 2018."
 
+**[Silverchair]** Silverchair. "The Numbers Behind the Noise: What Our 2026 Peer Review Report Shows." 19 May 2026. https://www.silverchair.com/news/the-numbers-behind-the-noise/
+Checked 2026-12-02. Read: this summary page in full. The full report it summarizes ("2026 Future of Peer Review Report") was not read.
+- Basis: "The data comes from eight years of ScholarOne Manuscripts activity combined with a literature review, expert interviews, and survey responses from more than 2,000 reviewers, authors, and editors."
+- "The global reviewer pool grew 54% between 2018 and 2025. At the same time, the rate at which those reviewers accept invitations has fallen sharply. It now takes editors an average of 4.5 invitations to secure a single review, nearly double the rate from 2018."
+
 **[arXiv-stats]** arXiv. Monthly submissions, CSV at https://arxiv.org/stats/get_monthly_submissions (page: https://arxiv.org/stats/monthly_submissions).
 Downloaded 2026-12-02; the copy used is `analysis/data/arxiv_monthly_submissions.csv`.
 - October 2022: 17,551 new submissions. October 2026: 42,152. November 2022: 17,271. November 2026: 41,912.
@@ -150,6 +156,12 @@ Checked 2026-12-02. Read: the full text at https://pmc.ncbi.nlm.nih.gov/articles
 - What was done: "prediction markets set up to quantify the reproducibility of 44 studies published in prominent psychology journals and replicated in the Reproducibility Project: Psychology." "In the prediction markets, participants traded contracts that pay $1 if the study is replicated and $0 otherwise."
 - Result: "The prediction market predicts 29 out of 41 replications correctly, yielding better predictions than a survey carried out before the trading started." "A simple average of the survey correctly predicts 58% of outcomes (23 of 40".
 - Scale: "the number of active traders per market ranged from 18 to 40 (mean, 26.7)."
+
+**[Gordon]** Michael Gordon, Domenico Viganola, Anna Dreber, Magnus Johannesson, Thomas Pfeiffer. "Predicting replicability—Analysis of survey and prediction market data from large-scale forecasting projects." PLOS ONE 16(4):e0248780, 2021. https://doi.org/10.1371/journal.pone.0248780
+Checked 2026-12-02. Read: the abstract, introduction, and Table 1 with its note, at https://pmc.ncbi.nlm.nih.gov/articles/PMC8046229/.
+- What was done: "we present an analysis of data from four studies which sought to forecast the outcomes of replication projects in the social and behavioural sciences, using human experts who participated in prediction markets and answered surveys." "Before the replication outcomes became public information, peer researchers participated in a survey eliciting beliefs about the replication probability for findings within the replication projects and thereafter participated in prediction markets."
+- Result: "Our results show prediction markets can determine the outcomes of direct replications with 73% accuracy (n = 103). Both the prediction market prices, and the average survey responses are correlated with outcomes (0.581 and 0.564 respectively, both p < .001)."
+- From the note to Table 1: "Overall, the actual replication rate was 49%, indicating that the forecasters were overconfident with the average market price being 0.627." Prediction markets against surveys: "73% compared to 66%."
 
 ## Funding
 

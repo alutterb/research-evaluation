@@ -83,6 +83,11 @@ open ResearchEvaluation
 #print axioms honest_is_best
 #print axioms honest_is_uniquely_best
 #print axioms beats_consensus_iff_closer
+#print axioms credit_eq
+#print axioms credit_pos_iff
+#print axioms credit_copy_zero
+#print axioms credit_honest
+#print axioms credit_le_honest
 
 -- Where expertise still pays.
 #print axioms edge_replace_zero

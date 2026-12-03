@@ -60,4 +60,45 @@ the two. They gain nothing where the consensus is already right. -/
 theorem informed_gain (p c : ℝ) : expectedBrier p c - expectedBrier p p = (c - p) ^ 2 :=
   brier_gap p c
 
+/-!
+## Credit against a baseline
+
+A raw score rewards betting on sure things. So a bet is compared with a baseline forecast `c` for
+the same outcome, made at the same time by someone else: the field's average forecast, or an AI
+model's. The credit is the baseline's charge minus the researcher's.
+-/
+
+/-- Expected credit for a forecast `q` against a baseline forecast `c`, when the outcome has
+probability `p`: how much lower the expected charge is than the baseline's. -/
+def expectedCredit (p q c : ℝ) : ℝ := expectedBrier p c - expectedBrier p q
+
+/-- Expected credit is how much closer to the truth the forecast is than the baseline, in squared
+distance. -/
+theorem credit_eq (p q c : ℝ) : expectedCredit p q c = (c - p) ^ 2 - (q - p) ^ 2 := by
+  unfold expectedCredit expectedBrier
+  ring
+
+/-- Expected credit is positive exactly when the forecast is closer to the true probability than
+the baseline is. -/
+theorem credit_pos_iff (p q c : ℝ) : 0 < expectedCredit p q c ↔ |q - p| < |c - p| := by
+  unfold expectedCredit
+  rw [sub_pos]
+  exact beats_consensus_iff_closer p q c
+
+/-- Copying the baseline earns nothing. -/
+theorem credit_copy_zero (p c : ℝ) : expectedCredit p c c = 0 := by
+  unfold expectedCredit
+  ring
+
+/-- Someone who states the true probability earns the squared distance between the baseline and
+the truth. -/
+theorem credit_honest (p c : ℝ) : expectedCredit p p c = (c - p) ^ 2 := by
+  rw [credit_eq]
+  ring
+
+/-- No stated probability earns more expected credit than the true one. -/
+theorem credit_le_honest (p q c : ℝ) : expectedCredit p q c ≤ expectedCredit p p c := by
+  rw [credit_eq, credit_eq]
+  nlinarith [sq_nonneg (q - p)]
+
 end ResearchEvaluation
