@@ -21,6 +21,7 @@ Checked 2026-12-02. Read: abstract, sections 1 to 7 (main text), appendix headin
 - Conditions: "a 15-minute hard time limit per paper"; "Participants are not told the exact purpose of the system beforehand." "In realistic deployments a greCAPTCHA should involve more questions with a longer time limit to reduce variance."
 - Its own caution on reading a score: "An expert non-author may answer correctly, while a contributing author may struggle with questions that are outside their role. As such, an unsuccessful response does not by itself establish a lack of capacity to verify and should not be used categorically for determining a violation of submission policy."
 - On preparing without having done the work: "A total of 12 participants noted that it would be challenging to prepare for a greCAPTCHA if they had not written the paper." The authors also write that "greCAPTCHA could encourage authors to study their work more carefully".
+- Who took part: "Subjects were recruited via email, social media, message boards, in-person solicitation, and through word-of-mouth from the academic and research institutions in Pittsburgh, PA, USA." "Participants primarily came from cognitive science and computing disciplines".
 - Sample: "Most participants were PhD students, followed by postdoctoral researchers (or equivalent industry positions), and the majority of our participants had fewer than 10 public manuscripts."
 - Result: "The mean score on participants' own papers was 49.7, and the mean score on unfamiliar papers was 27.2." "For this data the AUC turns out to be 0.90". "the AUC of the planted-error question family (the only multiple-choice family) is very low at 0.595"; "the AUC increases to 0.934 when excluding this question family".
 - Error rate: "can separate participants who have the capacity to verify from those who do not with a best false-positive rate of around 20%." In the paper a false positive is an author misclassified as a non-author.
@@ -36,7 +37,7 @@ Checked 2026-12-02. Read in full.
 - "In TMLR, starting January 2027, we will make three changes": "(1) Fit into broader vision: All authors of each submission will be asked to describe how the paper fits in their broader research vision and agenda." "(2) More ambitious and accessible". "(3) Author interviews: To verify whether authors can take responsibility, the desk rejection stage will involve a triage: for a subset of papers, the authors will be requested to take an interview to proceed to the full review stage."
 - "AI can now do a lot of the methodological work on its own, so a single paper no longer has as much value."
 - On theory papers: "Along with a formalization in Lean (or another similar language), provide ways for readers to understand the result much more easily."
-- On the cost of manual interviews: "this required 25-30 hours of effort for 10 papers, which is not scalable."
+- On the cost of manual interviews: "this required 25-30 hours of effort for 10 papers, which is not scalable." The next sentence: "We will thus use automation to scale it up", naming the greCAPTCHA system.
 - The vision statement: "A one to two sentence response for each author will suffice." "We will not be very strict about enforcing whether a submission perfectly aligns with their vision".
 - The interviews: "We will first conduct a triage: some papers will go straight to full review, some will be desk-rejected, and for the rest, authors will be asked to take the evaluation." "Authors will be asked to record their video when taking the assessment."
 - What the journal asks of people: "This is not to discredit fully auto research, which can be submitted to various other venues, but TMLR currently still asks for a human component of at least understanding the submission."
@@ -49,7 +50,7 @@ Checked 2026-12-02. Read in full.
 - Outcome: "Authors of one paper withdrew their submission. Authors of one paper said they were unavailable due to other commitments. Authors of one paper scheduled a meeting but did not show up. Authors of three papers were unable to answer basic questions about the paper. Authors of three papers answered questions about high-level ideas in the paper but had difficulty when asked further questions on technical details. Authors of one paper answered all of my questions (although I identified a major flaw in that paper)."
 - "The fraction of desk rejected papers at TMLR used to be about 6% in 2023 but is now at about 53%."
 - "The value of publication as a signal of researcher contribution is much weaker when authors cannot explain or defend their paper."
-- Cost: "20 to 25 hours in total across two weeks for 8 papers." "The meetings lasted about 30 minutes each."
+- Cost: "This exercise took a lot of my time — 20 to 25 hours in total across two weeks for 8 papers." "The meetings lasted about 30 minutes each."
 
 **[Placeholders]** "Self-confessed Fabrications and Rise of TBDs." Research on Research blog, 20 October 2026. https://researchonresearch.blog/2026/10/20/self-confessed-fabrications-and-rise-of-tbds/
 Checked 2026-12-02. Read: introduction and the list headings.
@@ -89,7 +90,7 @@ Checked 2026-12-02. Read: the working group page in full (the twelve actions and
 Checked 2026-12-02. Read in full.
 - "We're releasing a broad range of new mathematical results produced by an internal frontier model."
 - "we are sharing formalizations of many of the proofs in Lean, a programming language that allows mathematical proofs to be checked by a computer."
-- "The average result used the equivalent compute of roughly three hours of ChatGPT Pro thinking."
+- "These include 10 summaries of the model's reasoning, estimations of compute spent in terms of Pro usage on ChatGPT, and statistics about the number of attempted problems. The average result used the equivalent compute of roughly three hours of ChatGPT Pro thinking." The post gives no further detail on what the estimate counts.
 - Update: "we are contributing $5 million to a new Simons Foundation initiative to help mathematicians examine, understand, and build on results produced by AI".
 
 **[Simons-15M]** Simons Foundation. "Simons Foundation Launches $15M Effort To Help Mathematicians Navigate AI Era." 15 October 2026. https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/

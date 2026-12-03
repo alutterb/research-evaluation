@@ -51,6 +51,8 @@ open ResearchEvaluation
 
 -- A credential is worth what it costs to fake.
 #print axioms credibility_antitone
+#print axioms more_imitators_lower_value
+#print axioms value_without_skilled
 #print axioms value_without_imitators
 #print axioms more_prize_more_imitators
 #print axioms imitation_pays_below
@@ -88,6 +90,7 @@ open ResearchEvaluation
 #print axioms credit_copy_zero
 #print axioms credit_honest
 #print axioms credit_le_honest
+#print axioms credit_le_zero_of_true_baseline
 
 -- Where expertise still pays.
 #print axioms edge_replace_zero

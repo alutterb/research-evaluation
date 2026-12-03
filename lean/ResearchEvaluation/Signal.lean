@@ -36,6 +36,23 @@ theorem credibility_antitone {h l₁ l₂ : ℝ} (hh : 0 < h) (hl₁ : 0 ≤ l�
   unfold credibility
   exact div_le_div_of_nonneg_left hh.le (by linarith) (by linarith)
 
+/-- Every added imitator strictly lowers what the credential is worth, for the skilled holders
+too. -/
+theorem more_imitators_lower_value {V h l₁ l₂ : ℝ} (hV : 0 < V) (hh : 0 < h) (hl₁ : 0 ≤ l₁)
+    (hl : l₁ < l₂) : credentialValue V h l₂ < credentialValue V h l₁ := by
+  unfold credentialValue credibility
+  have h1 : 0 < h + l₁ := by linarith
+  have h2 : 0 < h + l₂ := by linarith
+  have hshare : h / (h + l₂) < h / (h + l₁) := by
+    rw [div_lt_div_iff₀ h2 h1]
+    nlinarith [mul_pos hh (sub_pos.mpr hl)]
+  exact mul_lt_mul_of_pos_right hshare hV
+
+/-- If no holder has the skill, the credential is worth nothing. -/
+theorem value_without_skilled (V l : ℝ) : credentialValue V 0 l = 0 := by
+  unfold credentialValue credibility
+  simp
+
 /-- With no imitators the credential is worth the whole prize. -/
 theorem value_without_imitators {V h : ℝ} (hh : 0 < h) : credentialValue V h 0 = V := by
   unfold credentialValue credibility

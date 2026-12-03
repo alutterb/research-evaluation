@@ -96,6 +96,12 @@ theorem credit_honest (p c : ℝ) : expectedCredit p p c = (c - p) ^ 2 := by
   rw [credit_eq]
   ring
 
+/-- If the baseline forecast is already the true probability, no forecast can expect positive
+credit against it. -/
+theorem credit_le_zero_of_true_baseline (p q : ℝ) : expectedCredit p q p ≤ 0 := by
+  rw [credit_eq]
+  nlinarith [sq_nonneg (q - p)]
+
 /-- No stated probability earns more expected credit than the true one. -/
 theorem credit_le_honest (p q c : ℝ) : expectedCredit p q c ≤ expectedCredit p p c := by
   rw [credit_eq, credit_eq]
