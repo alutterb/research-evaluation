@@ -5,8 +5,9 @@ Usage, from the repo root:
 
 Each edit is a pair (old, new), and the old text must occur exactly once. A passed section stays
 in chunks/ exactly as it was reviewed. The sections were written in one order and are read here in
-another, so most edits repair a pointer such as "the last section". The rest are points that a
-passing review left open, and the note above each names the review it comes from.
+another, so most edits repair a pointer such as "the last section". Some are points that a
+passing review left open, and the note above each names the review it comes from. The rest cut a
+statement down to what the record supports, or remove a repeat.
 """
 import re
 import sys
@@ -122,13 +123,16 @@ EDITS = [
         "and the second had taken 6 before this section.",
         "and the second had taken 6 before this part was written.",
     ),
+    # Two more sections passed after that sentence was written, and their summaries were reviewed too.
     (
-        "and this time they are given to the reviewer with this section.",
-        "and this time the reviewer was given them.",
+        "The summaries of the second pass are entries 11 to 14 of `milestones.json`, and this time they are given to the reviewer with this section.",
+        "The summaries written for the second pass before this write-up was put together are entries 11 to 16 of `milestones.json`, and this time the reviewer was given them.",
     ),
+    # The four kinds are now defined in the part on predictions, which comes first, so the
+    # definitions are not given a second time here.
     (
-        "in the 24 rounds before this section, sorted into four kinds.",
-        "in the 24 rounds before this part was written, sorted into four kinds.",
+        "in the 24 rounds before this section, sorted into four kinds. A point of kind A is at the edge of a check: a sentence says more than, or something other than, the theorem, source or number it cites. Kind B is inside a check: a proof that Lean accepted, a quotation that the script passed or a number the notebook computed is itself wrong. Kind C is reasoning with no check behind it, and kind D is wording, structure or process. The sorting was done by separate runs of the writing model that were given these four definitions and the reviews",
+        "in the 24 rounds before this part was written, sorted into the four kinds defined in the part on predictions: at the edge of a check (A), inside a check (B), reasoning with no check behind it (C), and wording, structure or process (D). The sorting was done by separate runs of the writing model that were given the four definitions and the reviews",
     ),
     (
         "in each of the 24 review rounds before this section, by kind, as first sorted.",
@@ -153,7 +157,7 @@ EDITS = [
     # "The last part" was the last part of the section on tests.
     (
         "The explanations in the last part are readings of sources",
-        "The explanations of what the two accounts explain are readings of sources",
+        "The explanations under \"What the two accounts explain\" are readings of sources",
     ),
 
     # Two more statements about everyone, cut down to what we know of.
@@ -164,6 +168,41 @@ EDITS = [
     (
         "and outside formal libraries no such list exists.",
         "and outside formal libraries we know of no such list.",
+    ),
+
+    # ----- Changes made when the whole text was read through in its new order -----
+    # The record says that the author read the first write-up's three receipts, and no more than
+    # that. reviews/v2-03-tests-round1.md, "Wrong" 2, made the section on tests say so. This
+    # sentence, from the section on the two accounts, is brought into line with it.
+    (
+        "The author named this case after reading the first write-up:",
+        "The author named this case after reading the first write-up's three receipts:",
+    ),
+    # "This section" was the section on the two accounts.
+    (
+        "The three theorems added for this section came after the count.",
+        "The three theorems added later, for the section on the two accounts (`chunks/v2-02-accounts.md`), came after the count.",
+    ),
+    # One more statement about everyone, cut down to what was looked for.
+    (
+        "Nobody has measured where people catch the most.",
+        "We found no measurement of where people catch the most.",
+    ),
+    # "The structure" had been introduced in the plan, which is not part of the write-up.
+    (
+        "The structure asks for predictions made before the results,",
+        "The claim-first structure that the author asked for calls for predictions made before the results,",
+    ),
+    # "This frame" was the unit the row was written in.
+    (
+        "the first attempt to review this frame, for lack of credit,",
+        "the first attempt to review the unit that holds this write-up's opening and closing parts (`chunks/v2-04-frame.md`), for lack of credit,",
+    ),
+    # The write-up carries one title. The three options and the marker that asks the author to
+    # choose are in the frame, so the marker is repeated here beside the other one for the author.
+    (
+        "Until then, by the write-up's own claim 1, every result in it is unsigned.]`",
+        "Until then, by the write-up's own claim 1, every result in it is unsigned.]` The title is the first of three options offered to the author in `chunks/v2-04-frame.md`. `[AUTHOR NEEDED: the author's choice among the three, or a title of the author's own. The choice changes no claim.]`",
     ),
 ]
 
