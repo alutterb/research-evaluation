@@ -63,6 +63,9 @@ open ResearchEvaluation
 #print axioms exam_credential_value
 #print axioms exam_attempt_gains_nothing
 #print axioms learning_beats_guessing
+#print axioms costly_learner_guesses
+#print axioms prefers_learning_iff
+#print axioms learning_beats_guessing_with_failures
 #print axioms protected_prize_grows
 
 -- Human attention sets the pace.

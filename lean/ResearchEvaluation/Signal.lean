@@ -133,9 +133,11 @@ theorem exam_attempt_gains_nothing {V a β h : ℝ} (hh : 0 < h) (ha : 0 < a) (h
   ring
 
 /-- **When learning beats guessing.** Let the credential be worth `W` to a holder. An unprepared
-attempt gains `β * W - a` on average. Learning the material first costs `L` and then passes, so it
-gains `W - L`. If learning costs less than `a / β`, then whenever an unprepared attempt would at
-least break even, learning first does strictly better. Nobody is left who prefers to guess. -/
+attempt gains `β * W - a` on average. Learning the material first costs one person `L` and then
+passes, so it gains that person `W - L`. If their `L` is less than `a / β`, then whenever an
+unprepared attempt would at least break even, learning first does strictly better. So a person
+who can learn for less than `a / β` never prefers to guess. This is about one person: someone
+with a larger `L` may still guess, which is the next theorem. -/
 theorem learning_beats_guessing {W L a β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) (hL : L < a / β)
     (hgain : 0 ≤ β * W - a) : β * W - a < W - L := by
   have hW : a / β ≤ W := by
@@ -143,6 +145,35 @@ theorem learning_beats_guessing {W L a β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1
     linarith [mul_comm β W]
   have ha : β * (a / β) = a := by field_simp
   nlinarith [mul_nonneg (sub_nonneg.mpr hβ1) (sub_nonneg.mpr hW)]
+
+/-- **Who still guesses.** Take a person for whom learning costs at least what the credential is
+worth. Learning gains them nothing. While the credential is worth more than `a / β`, an
+unprepared attempt gains them something. So such a person guesses, and keeping them out takes an
+exam whose `a / β` is at least the prize (`exam_deters_iff`). -/
+theorem costly_learner_guesses {W L a β : ℝ} (hβ : 0 < β) (hW : a / β < W) (hL : W ≤ L) :
+    W - L ≤ 0 ∧ 0 < β * W - a := by
+  rw [div_lt_iff₀ hβ] at hW
+  constructor <;> linarith [mul_comm β W]
+
+/-- The exact line between the two cases: a person does better by learning first than by an
+unprepared attempt exactly when their learning cost is below `(1 - β) * W + a`. -/
+theorem prefers_learning_iff (W L a β : ℝ) : β * W - a < W - L ↔ L < (1 - β) * W + a := by
+  have h : (1 - β) * W = W - β * W := by ring
+  rw [h]
+  constructor <;> intro h' <;> linarith
+
+/-- **When the exam also fails people who have learned.** Let a person who has learned the
+material pass with probability `γ`, at least as large as the chance `β` of passing unprepared.
+Learning first then gains `γ * W - L`. The result above holds with `γ * (a / β)` in place of
+`a / β`. The more often the exam fails prepared people, the cheaper learning has to be before it
+beats guessing. -/
+theorem learning_beats_guessing_with_failures {W L a β γ : ℝ} (hβ : 0 < β) (hβγ : β ≤ γ)
+    (hL : L < γ * (a / β)) (hgain : 0 ≤ β * W - a) : β * W - a < γ * W - L := by
+  have hW : a / β ≤ W := by
+    rw [div_le_iff₀ hβ]
+    linarith [mul_comm β W]
+  have ha : β * (a / β) = a := by field_simp
+  nlinarith [mul_nonneg (sub_nonneg.mpr hβγ) (sub_nonneg.mpr hW)]
 
 /-- **More questions protect a bigger prize.** In the simplest case an unprepared person must get
 every question right and gets each one right with probability `p`, so `k` questions are passed

@@ -27,7 +27,8 @@ Checked 2026-12-02. Read: abstract, sections 1 to 7 (main text), appendix headin
 - Who took part: "Subjects were recruited via email, social media, message boards, in-person solicitation, and through word-of-mouth from the academic and research institutions in Pittsburgh, PA, USA." "Participants primarily came from cognitive science and computing disciplines".
 - Sample: "Most participants were PhD students, followed by postdoctoral researchers (or equivalent industry positions), and the majority of our participants had fewer than 10 public manuscripts."
 - Result: "The mean score on participants' own papers was 49.7, and the mean score on unfamiliar papers was 27.2." "For this data the AUC turns out to be 0.90". "the AUC of the planted-error question family (the only multiple-choice family) is very low at 0.595"; "the AUC increases to 0.934 when excluding this question family".
-- Error rate: "can separate participants who have the capacity to verify from those who do not with a best false-positive rate of around 20%." In the paper a false positive is an author misclassified as a non-author.
+- The scale and the summary number: "Scores range from 0 to 100." (caption of Table 5). "We report ROC AUC to quantify how well greCAPTCHA scores separate participants' own papers from unfamiliar papers across all possible score thresholds, without committing to a particular deployment cutoff." "computing the Receiver Operating Characteristic (ROC) curve and calculating the Area Under this Curve (AUC) from the overall scores assigned to participants"; the curve is drawn "for all 62 tests", 31 on own papers and 31 on unfamiliar ones.
+- Error rate: "can separate participants who have the capacity to verify from those who do not with a best false-positive rate of around 20%." In the paper a false positive is an author misclassified as a non-author. The text states no pass rate for the people tested on a paper they had not written.
 - Field effect: in-field against out-of-field unfamiliar papers, "p-value estimated at 0.437".
 - Faking with AI help: "P13 reported using AI to walk through the unfamiliar paper beforehand, yet was unable to answer in-depth questions, receiving a score of 1.3 on the unfamiliar paper compared to 51 on their own paper".
 - Counterexample: P30, "after five minutes of preparation, their unfamiliar-paper score was 50.6, close to their own-paper score of 53.1. They recognized the unfamiliar paper as relevant to their research area".
@@ -168,6 +169,13 @@ Checked 2026-12-02. Read: the abstract, introduction, and Table 1 with its note,
 - Result: "Our results show prediction markets can determine the outcomes of direct replications with 73% accuracy (n = 103). Both the prediction market prices, and the average survey responses are correlated with outcomes (0.581 and 0.564 respectively, both p < .001)."
 - From the note to Table 1: "Overall, the actual replication rate was 49%, indicating that the forecasters were overconfident with the average market price being 0.627." Prediction markets against surveys: "73% compared to 66%."
 
+**[Gneiting-Raftery]** Tilmann Gneiting, Adrian E. Raftery. "Strictly Proper Scoring Rules, Prediction, and Estimation." Journal of the American Statistical Association 102(477):359–378, 2007. https://doi.org/10.1198/016214506000001437 (copy read: https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf)
+Checked 2026-12-02. Read: the abstract and sections 1 to 3 up to Example 1.
+- What makes a scoring rule honest: "It is strictly proper if the maximum is unique. In prediction problems, proper scoring rules encourage the forecaster to make careful assessments and to be honest."
+- The squared-error rule: "Example 1 (Quadratic or Brier score)." "This well-known scoring rule was proposed by Brier (1950)."
+- On scoring against a reference forecast by a ratio (a "skill score"): "Unfortunately, skill scores of the form (8) are generally improper, even if the underlying scoring rule S is proper."
+- Note: their score is something to maximize and ours is a charge to minimize, so the signs are opposite. For a yes-or-no outcome their quadratic score sums over both outcomes, which makes it twice the squared error used here. Neither difference changes which forecast is best.
+
 ## Funding
 
 **[HERD]** National Center for Science and Engineering Statistics. "Universities Report 8.1% Growth in R&D Expenditures in FY 2024, Reaching Over $117 Billion." NSF 26-305. https://ncses.nsf.gov/pubs/nsf26305
@@ -195,6 +203,11 @@ Checked 2026-12-02. Read: the introduction, the passage "Baumol Tasks and Natura
 - "Baumol (1967) observed that sectors with rapid productivity growth, such as agriculture and even manufacturing today, often see their share of gross domestic product (GDP) decline while those sectors with relatively slow productivity growth—perhaps including many services—experience increases. As a consequence, economic growth may be constrained not by what we do well but rather by what is essential and yet hard to improve."
 - "The labor share remains substantial because of Baumol's insight: growth is determined not by what we are good at but rather by what is essential and yet hard to improve."
 - "even if many tasks are automated, growth may remain limited due to areas that remain essential yet are hard to improve."
+
+**[Hanley-McNeil]** James A. Hanley, Barbara J. McNeil. "The meaning and use of the area under a receiver operating characteristic (ROC) curve." Radiology 143(1):29–36, April 1982. https://doi.org/10.1148/radiology.143.1.7063747
+Checked 2026-12-02. Read: the abstract, as indexed on PubMed (https://pubmed.ncbi.nlm.nih.gov/7063747/). The article itself was not read.
+- What the number means: "the area represents the probability that a randomly chosen diseased subject is (correctly) rated or ranked with greater suspicion than a randomly chosen non-diseased subject. Moreover, this probability of a correct ranking is the same quantity that is estimated by the already well-studied nonparametric Wilcoxon statistic."
+- Note: the abstract is about medical tests. In the greCAPTCHA study the two groups are the scores on unfamiliar papers and the scores on participants' own papers. The abstract does not say how ties are counted. Counting a tie as half is the usual convention for the Wilcoxon statistic and is our addition.
 
 ## How to write the paper
 
