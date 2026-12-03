@@ -22,5 +22,13 @@
     "chunk": "chunks/02-instruments.md",
     "review": "reviews/02-instruments-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Human attention sets the pace",
+    "summary": "However fast AI produces results, each one is usable only after a person has chosen it, checked it and understood it, so those human steps limit how fast usable science arrives. A short proof shows that a funder who keeps its budget then pays mostly for those steps, and whether research jobs survive depends on funders spending the savings on more results.",
+    "chunk": "chunks/03-attention.md",
+    "review": "reviews/03-attention-round1.md",
+    "rounds": 1
   }
 ]
