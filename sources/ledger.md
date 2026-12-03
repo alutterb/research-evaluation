@@ -90,12 +90,14 @@ Checked 2026-12-02. Read: the announcement text.
 
 **[Kusumegi]** Keigo Kusumegi, Xinyu Yang, Paul Ginsparg, Mathijs de Vaan, Toby Stuart, Yian Yin. "Scientific production in the era of large language models." Science 390(6779):1240–1243, 2025. https://doi.org/10.1126/science.adw3000 (preprint with the same text: https://arxiv.org/abs/2601.13187)
 Checked 2026-12-02. Read: the arXiv version, main text and limitations.
+- How LLM use was detected: "we developed a text-based AI detection algorithm (5), which we applied to all abstracts in our data."
+- How output was compared: "we first exclude manuscripts in core AI subdisciplines"; "We then identify an author's initial adoption of LLMs as marked by the first manuscript"; "we examine the change in manuscript submission rates between LLM adopters and similar non-adopters (SM S2.2-2.4) before and after adoption".
 - Output: "LLM adoption is associated with a large increase in researchers' scientific output in all three preprint repositories. The effect sizes for arXiv, bioRxiv, and SSRN are 36.2%, 52.9%, and 59.8%, respectively".
-- How the signal was measured: "We gauge writing complexity with the additive inverse of the Flesch Reading Ease Score"; quality proxy: "publication in a peer reviewed journal or conference by the end of our observation window (June 2024) for all preprints since 2023".
+- How the signal was measured: "We gauge writing complexity with the additive inverse of the Flesch Reading Ease Score"; "This measure quantifies text complexity as a composite of average sentence length and syllables per word, with higher scores indicating more complex text." Quality proxy: "publication in a peer reviewed journal or conference by the end of our observation window (June 2024) for all preprints since 2023".
 - The reversal: "in non-LLM-assisted papers across all three repositories, writing complexity is positively associated with manuscript quality"; "we find a reversal in the relationship between writing complexity and peer-review outcomes for LLM-assisted manuscripts. For these documents, increases in writing complexity are associated with lower peer assessments of scientific merit".
 - Replication on reviews: "ICLR-2024 provides access to 28K referee reports for the full set of 7,243 submissions".
 - Their reading: "As the effort required to produce polished prose declines, so too does its utility as a signal of an author's command of a topic". "editors and reviewers may increasingly rely on status markers such as author pedigree and institutional affiliation as signals of quality".
-- Limits: "we do not provide causal identification"; "Our AI detection method is imperfect".
+- Limits: "we do not provide causal identification"; "Our AI detection method is imperfect"; "the non-random adoption of Gen AI tools creates the potential for self-selection bias".
 
 **[Hao]** Qianyue Hao, Fengli Xu, Yong Li, James Evans. "Artificial intelligence tools expand scientists' impact but contract science's focus." Nature 649(8099):1237–1243, published 14 January 2026. https://doi.org/10.1038/s41586-025-09922-y
 Checked 2026-12-02. Read: the published abstract on nature.com and the arXiv abstract (arXiv:2412.07727).
@@ -114,6 +116,11 @@ Checked 2026-12-02. Read: the arXiv abstract and the authors' summary post in fu
 Downloaded 2026-12-02; the copy used is `analysis/data/arxiv_monthly_submissions.csv`.
 - October 2022: 17,551 new submissions. October 2026: 42,152. November 2022: 17,271. November 2026: 41,912.
 - Calendar-year totals: 2021: 181,630; 2022: 185,692; 2023: 208,493; 2024: 244,031; 2025: 284,486. January to November 2026: 354,714.
+- Everything computed from these counts (ratios, growth rates, the comparison with earlier growth) is rerun in `analysis/figures.ipynb`.
+
+**[ChatGPT-release]** OpenAI. "Introducing ChatGPT." 30 November 2022. https://openai.com/index/chatgpt/
+Checked 2026-12-02. Read: the date line and the opening paragraphs. Used only for the release date.
+- The page is dated "November 30, 2022" and says: "We are excited to introduce ChatGPT to get users' feedback and learn about its strengths and weaknesses."
 
 ## Funding
 
@@ -122,6 +129,21 @@ Checked 2026-12-02. Read: the InfoBrief text and Table 1 (downloaded as a spread
 - "Total higher education research and development (R&D) expenditures reached $117.7 billion in FY 2024". "Federally funded R&D at universities surpassed $64 billion in FY 2024, which accounted for 55% of total R&D".
 - Table 1, FY 2024, millions of current dollars: all R&D 117,719; federal government 64,718; state and local government 6,084; institution funds 30,202; business 6,361; nonprofit organizations 6,699; all other sources 3,655. Institution funds are 25.7% of the total.
 
+## Theory the arguments start from
+
+**[Spence]** A. Michael Spence. "Signaling in Retrospect and the Informational Structure of Markets." Prize Lecture, 8 December 2001. https://www.nobelprize.org/uploads/2018/06/spence-lecture.pdf
+Checked 2026-12-02. Read: the introduction and the job market signaling model (the first sections). The lecture retells the model of his "Job Market Signaling", Quarterly Journal of Economics 87(3), August 1973, starting at page 355, https://doi.org/10.2307/1882010. The 1973 article is behind a paywall and was not read.
+- Why a signal can carry information: "The signal actually does distinguish low- and high-productivity people and the reason it is able to do so is that the cost of the signal is negatively correlated with the unseen characteristic that is valuable to employers, in this case productivity itself."
+- What happens when the cost is the same for everyone: "When signaling costs are the same one can never prevent group 1 from imitating group 2 behavior when it is to their advantage to do so." Group 1 is the low-productivity group.
+- The two incentives: "the incentive of the high-quality product owners to distinguish themselves and the incentive of the low-quality owners to imitate the signal so as to obscure the distinction is fairly clear."
+- Note: the lecture has no free entry of imitators and no statement that a credential is worth what it costs to fake. That step is the ordinary zero-profit argument, added in this write-up and proved in `lean/ResearchEvaluation/Signal.lean`.
+
+**[Amdahl]** Gene M. Amdahl. "Validity of the single processor approach to achieving large scale computing capabilities." AFIPS Spring Joint Computer Conference, 1967, pp. 483–485. https://doi.org/10.1145/1465482.1465560
+Checked 2026-12-02. Read in full, in the reprint in IEEE Solid-State Circuits Society News, Summer 2007, pp. 19–20 (copy at https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf).
+- "the effort expended on achieving high parallel processing rates is wasted unless it is accompanied by achievements in sequential processing rates of very nearly the same magnitude."
+- "Overhead alone would then place an upper limit on throughput of five to seven times the sequential processing rate, even if the housekeeping were done in a separate processor."
+- Note: the reprint's editors write that the paper "has no equations and only a single figure." The formula 1 / (f + (1 − f) / s) is the later textbook form of his argument. It is stated and proved in `lean/ResearchEvaluation/Bottleneck.lean`.
+
 ## How to write the paper
 
 **[Carlini]** Nicholas Carlini. "How to win a best paper award (or, an opinionated take on how to do important research that matters)." 9 March 2026. https://nicholas.carlini.com/writing/2026/how-to-win-a-best-paper-award.html
@@ -129,3 +151,5 @@ Checked 2026-12-02. Read in full. Used for how this write-up is built, and for o
 - "the magnitude of your contribution is judged, in a very real sense, by counting the months between when you publish, and when the next person would have."
 - "Research papers should have exactly one idea."
 - "the purpose of a conclusion is to provide a moment of reflection."
+- "If your paper is important, the answer to "so what?" should be more than "our method makes the number go up by 2%"."
+- "something I frequently do when deciding if a paper is worth writing is write my best-case conclusion before even performing the research."
