@@ -32,6 +32,7 @@ If a model's results can be trusted, meaning that the share of wrong ones among 
 
 ### Words used below
 
+- The **first write-up** is `paper.md`, which this text replaces. The **second pass** is the work reported here, begun after the author redirected the loop.
 - A **guardrail** is a check on a result that is run by something other than whatever produced the result.
 - The **miss rate** of a check is the share of wrong results that it passes.
 - A result is **trusted** when four things are on record: a claim in a form that can be checked, a check that does not share the producer's mistakes, a known miss rate, and a stated scope. The Methods part gives them in full.
@@ -114,7 +115,7 @@ The table says how each kind of statement was checked.
 | Mathematics | Lean, with an audit that fails on an unfinished proof or an added axiom (`lean/Audit.lean`) | Whether the theorem is the statement that was wanted, and whether the prose says no more than the theorem |
 | Quotations in the ledger | A script that looks for each quoted passage of 25 characters or more among the saved copies of the sources (`loop/check_quotes.py`) | Shorter quotations, whether a passage is in the source it is credited to and not another, whether the write-up quotes the ledger faithfully, and whether the source is right |
 | Numbers and figures | A notebook that recomputes them from the data files (`analysis/v2-figures.ipynb`) | Whether the data and the model behind a number are the right ones |
-| The match between prose and theorem, source or number, and the reasoning | The reviewing model | Not known, since its miss rate has not been measured |
+| The match between prose and theorem, source or number, and the reasoning | The reviewing model | Not known, since we have not measured its miss rate |
 | The choice of question | The author | Nothing in the loop checks it |
 
 By the standard of claim 2 the mathematics here is trusted in a narrow sense: the proofs are checked by a program whose design is the reason to believe it. Everything else is reviewed and not trusted.

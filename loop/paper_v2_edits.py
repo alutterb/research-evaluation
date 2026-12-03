@@ -138,6 +138,33 @@ EDITS = [
         "in its 6 rounds before this section.",
         "in its 6 rounds before this part was written.",
     ),
+
+    # ----- What the finding does not show: the two sections' lists of limits, one after the other -----
+    # The second list opened with "The rule", which had the rule of claim 3 just before it.
+    (
+        "The rule counts expected cost and nothing else.",
+        "The rule of claim 3 counts expected cost and nothing else.",
+    ),
+    # A statement about everyone is cut down to what was looked for, as the table of claims has it.
+    (
+        "Nobody has measured p, k or s for research results. Figure 2 gives",
+        "We found no measurement of p, k or s for research results. Figure 2 gives",
+    ),
+    # "The last part" was the last part of the section on tests.
+    (
+        "The explanations in the last part are readings of sources",
+        "The explanations of what the two accounts explain are readings of sources",
+    ),
+
+    # Two more statements about everyone, cut down to what we know of.
+    (
+        "Outside formal libraries the list of uses does not exist.",
+        "Outside formal libraries we know of no list of uses.",
+    ),
+    (
+        "and outside formal libraries no such list exists.",
+        "and outside formal libraries we know of no such list.",
+    ),
 ]
 
 text = sys.stdin.read()
