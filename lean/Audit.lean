@@ -75,6 +75,7 @@ open ResearchEvaluation
 #print axioms resultsBought_le_cap
 #print axioms humanPay_le_budget
 #print axioms humanPay_antitone_in_compute
+#print axioms humanPay_strictAnti_in_compute
 #print axioms humanPay_free_compute
 #print axioms results_gain_le
 #print axioms humanHours_ratio

@@ -138,6 +138,17 @@ theorem humanPay_antitone_in_compute {B h k₁ k₂ : ℝ} (hB : 0 ≤ B) (hh : 
     div_le_div_of_nonneg_left hB (by linarith) (by linarith)
   exact mul_le_mul_of_nonneg_right hle hh.le
 
+/-- Cheaper compute means strictly more of the budget is paid for human time. -/
+theorem humanPay_strictAnti_in_compute {B h k₁ k₂ : ℝ} (hB : 0 < B) (hh : 0 < h) (hk₁ : 0 ≤ k₁)
+    (hk : k₁ < k₂) : humanPay B h k₂ < humanPay B h k₁ := by
+  unfold humanPay resultsBought
+  have h1 : 0 < h + k₁ := by linarith
+  have h2 : 0 < h + k₂ := by linarith
+  have hlt : B / (h + k₂) < B / (h + k₁) := by
+    rw [div_lt_div_iff₀ h2 h1]
+    nlinarith [mul_pos hB (sub_pos.mpr hk)]
+  exact mul_lt_mul_of_pos_right hlt hh
+
 /-- When compute costs nothing, the whole budget pays for human time. -/
 theorem humanPay_free_compute {B h : ℝ} (hh : 0 < h) : humanPay B h 0 = B := by
   unfold humanPay resultsBought
