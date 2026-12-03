@@ -30,9 +30,13 @@ mkdir -p reviews
 PATH="$(dirname "$(cd lean && "$HOME/.elan/bin/elan" which lake)"):$PATH"
 export PATH
 
-# Everything saved goes through this: strip terminal colour codes and turn this machine's
-# absolute paths into repo-relative ones.
-clean() { sed -e 's/\x1b\[[0-9;]*m//g' -e "s|$PWD/||g" -e "s|$HOME|~|g"; }
+# Everything saved goes through this: strip terminal colour codes, turn this machine's
+# absolute paths into repo-relative ones, and drop the list of this machine's own tool rules
+# that OpenCode prints when the reviewer tries a command it is not allowed to run.
+clean() {
+  sed -e 's/\x1b\[[0-9;]*m//g' -e "s|$PWD/||g" -e "s|$HOME|~|g" \
+      -e 's/Here are some of the relevant rules \[.*\]/(rule list omitted)/'
+}
 
 # Record the Lean build as it stands for this round.
 lake build --dir=lean 2>&1 | clean > "$log"
