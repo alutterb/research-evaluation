@@ -49,8 +49,12 @@ Lean build log for this round: $log
 Context files: $*"
 
 # Without `< /dev/null`, `opencode run` waits on stdin.
+# OpenCode caps a reply at 32,000 output tokens unless told otherwise, and the reviewer's thinking
+# counts toward that. Twice it thought up to the cap and had no room left to write the review, so
+# the cap is raised to the model's own limit.
 raw=$(mktemp)
 OPENCODE_DISABLE_CLAUDE_CODE=1 OPENCODE_DISABLE_EXTERNAL_SKILLS=1 \
+OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=65536 \
 OPENCODE_CONFIG_CONTENT="$(cat loop/reviewer-opencode.json)" \
   opencode run --pure --agent reviewer --model openrouter/google/gemini-4-neon --variant xhigh "$message" \
   < /dev/null 2>&1 | clean > "$raw"

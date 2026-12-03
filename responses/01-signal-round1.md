@@ -2,7 +2,9 @@
 
 Review: `reviews/01-signal-round1.md`, score 86.
 
-An earlier attempt at this round produced no review. The reviewer tried to run Python to recompute the arXiv numbers, its tool setup allows only `lake build`, and the run was cut off before it gave a score. The reviewer's instructions now say which tools it has (commit "Reviewer: say which tools it has"). The chunk was not changed between the two attempts.
+An earlier attempt at this round produced no review. The reviewer tried to run Python to recompute the arXiv numbers, and its tool setup allows only `lake build`. The reviewer's instructions now say which tools it has (commit "Reviewer: say which tools it has"). The chunk was not changed between the two attempts.
+
+Correction, added after the first attempt at section 2 ended the same way: the refused Python call was not what ended that run. The reviewer tool's session record shows that in both runs the reviewer's last step used all 32,000 of its output tokens on thinking and had none left to write the review. `loop/review.sh` now raises that cap to the model's own limit of 65,536.
 
 ## Wrong
 

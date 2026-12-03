@@ -12,6 +12,7 @@ It argues that AI-generated manuscripts no longer show that a person understood 
 - A researcher model (Fable 5.2, max effort) works one chunk at a time.
 - A reviewer model (Gemini 4 Neon, xhigh effort), run as a separate process, reads each chunk. It gives feedback and a score from 0 to 100.
 - A score of 90 or higher passes the chunk and the loop moves on. A lower score sends the chunk back for revision. After 5 revisions that still score below 90, the loop pauses for the author.
+- A reviewer run that ends without a score is not a review round. It is run again on the same text. This has happened twice, and `responses/01-signal-round1.md` says why.
 - The reviewer should not be nitpicky. Any math must be checked in Lean. Every result should be easy for a person to follow, written to build human understanding.
 
 ## Where things are
