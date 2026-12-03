@@ -102,5 +102,13 @@
     "chunk": "chunks/v2-01-trust.md",
     "review": "reviews/v2-01-trust-round2.md",
     "rounds": 2
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Second pass: two accounts",
+    "summary": "This section proposes keeping two records where a paper kept one: a result is valued by its checks and by what is done with it, whether or not anyone understood it, and a person is credited for the question they asked, the results they signed for and what they did with them. In its model of pay, cheaper results raise what researchers earn in total only if buying responds more than in proportion or a larger share of each result's cost goes to people.",
+    "chunk": "chunks/v2-02-accounts.md",
+    "review": "reviews/v2-02-accounts-round2.md",
+    "rounds": 2
   }
 ]
