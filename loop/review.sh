@@ -85,6 +85,9 @@ contents() {
 
 # `opencode run` adds what it reads on stdin to the end of the message, so the instructions come
 # first and the files after them. A message this long does not fit on a command line.
+# The session is given a title. Without one, OpenCode sends the whole message to a second, smaller
+# model as well, to ask it for a title. That request is still running when the review request
+# arrives, and the reviewer's provider counts the two together against the account's credit.
 # OpenCode caps a reply at 32,000 output tokens unless told otherwise, and the reviewer's thinking
 # counts toward that. Twice it thought up to the cap and had no room left to write the review, so
 # the cap is raised to the model's own limit.
@@ -93,7 +96,8 @@ contents "$@" |
 OPENCODE_DISABLE_CLAUDE_CODE=1 OPENCODE_DISABLE_EXTERNAL_SKILLS=1 \
 OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=65536 \
 OPENCODE_CONFIG_CONTENT="$(cat loop/reviewer-opencode.json)" \
-  opencode run --pure --agent reviewer --model openrouter/google/gemini-4-neon --variant xhigh "$message" \
+  opencode run --pure --agent reviewer --model openrouter/google/gemini-4-neon --variant xhigh \
+  --title "Review of $chunk, round $round" "$message" \
   2>&1 | clean > "$raw"
 
 # Keep the output as a review only if the reviewer finished with a score.
