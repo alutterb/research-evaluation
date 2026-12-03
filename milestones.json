@@ -98,7 +98,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: what trust costs",
-    "summary": "To trust a machine-made result is to know how often results that passed the same checks turn out wrong, and that number has to be earned: it takes about 300 independently checked results with no error to rule out 1 wrong in 100. A person's own check on top is worth its cost only when a mistake would be expensive compared with the cost of the check, and someone who would catch nothing adds no safety by signing.",
+    "summary": "Trusting a machine-made result means knowing how often results that passed the same checks turn out wrong. That number has to be earned, with about 300 independent audits and no error to rule out 1 wrong in 100, and a person's own check on top is worth its cost only when a mistake would be expensive compared with the check.",
     "chunk": "chunks/v2-01-trust.md",
     "review": "reviews/v2-01-trust-round2.md",
     "rounds": 2
@@ -106,7 +106,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: two accounts",
-    "summary": "This section proposes keeping two records where a paper kept one: a result is valued by its checks and by what is done with it, whether or not anyone understood it, and a person is credited for the question they asked, the results they signed for and what they did with them. In its model of pay, cheaper results raise what researchers earn in total only if buying responds more than in proportion or a larger share of each result's cost goes to people.",
+    "summary": "Keep two records where a paper kept one: a result is valued by its checks and its uses, whether or not anyone understood it, and a person is credited for the question they asked, what they signed for and what they did with it. In the section's model of pay, cheaper results raise researchers' total pay only if buying grows more than in proportion or people's share of the cost rises.",
     "chunk": "chunks/v2-02-accounts.md",
     "review": "reviews/v2-02-accounts-round2.md",
     "rounds": 2
@@ -114,7 +114,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: tests and limits",
-    "summary": "With every proof accepted by the proof checker, the reviewing model still found something wrong in 11 of 24 review rounds, mostly prose that said more than the checked thing it cited, and none of the author's directions corrected a result. The two accounts stop working where no check is known to pass wrong results only rarely, and outside formal proof we found no such check for research; they also leave people little if models come to ask the questions and sign as well.",
+    "summary": "Even with every proof accepted by the proof checker, the reviewing model found something wrong in 11 of 24 review rounds, mostly prose that claimed more than the checked result behind it. The two accounts stop working where no check is known to pass wrong results only rarely, and outside formal proof we found no such check for research.",
     "chunk": "chunks/v2-03-tests.md",
     "review": "reviews/v2-03-tests-round2.md",
     "rounds": 2
@@ -122,7 +122,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: the frame",
-    "summary": "Before any of the second pass was reviewed, the plan predicted that every proof would pass and the reviewer would still find prose saying more than the checked thing it cited; that held over the 8 review rounds it covered, though most of what the reviewer called wrong in those rounds was of other kinds, chiefly reasoning with no check behind it. The frame also puts the five claims first, each with what would show it false, and says plainly that no person's signature is on record for any of its results.",
+    "summary": "Before any review of the second pass, the plan predicted that every proof would pass and the reviewer would still find prose claiming more than the checked result behind it; that held, though most of what the reviewer called wrong was of other kinds. The frame puts the five claims first, each with what would show it false, and says that no person's signature is on record for any result.",
     "chunk": "chunks/v2-04-frame.md",
     "review": "reviews/v2-04-frame-round2.md",
     "rounds": 2
@@ -130,7 +130,7 @@
   {
     "date": "2026-12-03",
     "title": "Second pass: the write-up",
-    "summary": "If a machine's results can be trusted, meaning that the share of wrong ones among those that pass their checks is known and small enough for the use, then a result can be valued by its checks and its uses with no person involved, and a person is credited for the question they registered beforehand, the results they signed for and what they did with them. The claims rest on an argument, arithmetic that a proof checker accepted and the record of one project; we know of no person outside the project who has tested them, and outside formal proof we found no check on research that is known to pass wrong results only rarely.",
+    "summary": "If a machine's results can be trusted, a result can be valued by its checks and its uses with no person involved, and a person is credited for the question they asked beforehand, the results they signed for and what they did with them. This rests on an argument, machine-checked arithmetic and one project's record, and we know of no person outside the project who has tested it.",
     "chunk": "paper-v2.md",
     "review": "reviews/paper-v2-round1.md",
     "rounds": 1
